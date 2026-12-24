@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gomibi — Calendário de coleta de lixo (Aichi, Japão)</title>
+  <meta name="description" content="Gomibi: calendário de coleta de lixo por município e bairro da província de Aichi, Japão. Site estático, 100% gratuito.">
+  <link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button id="btnVoltar" class="btn-back" hidden aria-label="Voltar">← Voltar</button>
+      <div class="brand">
+        <span class="brand-logo">🗑️</span>
+        <span class="brand-name">Gomibi</span>
+      </div>
+      <span class="brand-sub" id="brandSub">Calendário de coleta · Aichi, Japão</span>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Tela 1: seleção de província -->
+    <section id="telaProvincia" class="tela">
+      <h1>Quando é o dia da coleta?</h1>
+      <p class="lead">Escolha a província e depois o seu município e bairro para ver o calendário exato de coleta de lixo.</p>
+      <div class="grade-cards" id="gradeProvincias"></div>
+    </section>
+
+    <!-- Tela 2: seleção de município -->
+    <section id="telaMunicipio" class="tela" hidden>
+      <h1 id="tituloMunicipio">Municípios</h1>
+      <p class="lead">Selecione o seu município (市).</p>
+      <input id="buscaMunicipio" class="busca" type="search" placeholder="Buscar município (ex.: Nagoya, Komaki, Toyota…)" autocomplete="off">
+      <div class="lista-municipios" id="listaMunicipios"></div>
+    </section>
+
+    <!-- Tela 3: seleção de bairro -->
+    <section id="telaBairro" class="tela" hidden>
+      <h1 id="tituloBairro">Bairros</h1>
+      <p class="lead">Selecione o seu bairro / região (地区). Cada bairro pode ter um cronograma diferente.</p>
+      <input id="buscaBairro" class="busca" type="search" placeholder="Buscar bairro / 地区…" autocomplete="off">
+      <div class="lista-bairros" id="listaBairros"></div>
+      <div id="semBairros" class="aviso" hidden></div>
+    </section>
+
+    <!-- Tela 4: calendário -->
+    <section id="telaCalendario" class="tela" hidden>
+      <div class="cal-header">
+        <div class="cal-info">
+          <div id="calLocal" class="cal-local"></div>
+          <div id="calTitulo" class="cal-titulo"></div>
+        </div>
+        <div class="cal-nav">
+          <button id="btnMesAnterior" class="btn-nav" aria-label="Mês anterior">‹</button>
+          <button id="btnHoje" class="btn-nav btn-hoje">Hoje</button>
+          <button id="btnMesProximo" class="btn-nav" aria-label="Próximo mês">›</button>
+        </div>
+      </div>
+      <div class="cal-grade" id="calGrade"></div>
+      <p class="cal-legenda" id="calLegenda"></p>
+    </section>
+
+    <!-- Modal: detalhe do dia -->
+    <div id="modalDia" class="modal" hidden>
+      <div class="modal-card">
+        <button class="modal-fechar" data-fechar="modalDia" aria-label="Fechar">×</button>
+        <h2 id="modalDiaTitulo"></h2>
+        <p id="modalDiaSub" class="modal-sub"></p>
+        <div id="modalDiaLista" class="modal-lista"></div>
+      </div>
+    </div>
+
+    <!-- Modal: detalhe da categoria -->
+    <div id="modalCategoria" class="modal" hidden>
+      <div class="modal-card">
+        <button class="modal-fechar" data-fechar="modalCategoria" aria-label="Fechar">×</button>
+        <div id="modalCatHeader" class="modal-cat-header"></div>
+        <h3 class="secao-titulo">✅ O que PODE</h3>
+        <ul id="modalCatPode" class="lista-check"></ul>
+        <h3 class="secao-titulo">🚫 O que NÃO PODE</h3>
+        <ul id="modalCatNaoPode" class="lista-x"></ul>
+        <p id="modalCatObs" class="modal-obs"></p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <p>⚠️ Os dados são baseados em fontes oficiais e podem sofrer alterações. Consulte sempre o site do seu município.</p>
+    <p>Este é um site estático: os dados são editáveis no arquivo <code>data.js</code> do repositório. · <span id="rodapeVersao"></span></p>
+  </footer>
+
+  <script src="data.js?v=4"></script>
+  <script src="app.js?v=4"></script>
+</body>
+</html>
