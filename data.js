@@ -382,7 +382,41 @@ const gomibiData = {
         "Shinshiro":   { nome: "Shinshiro", jp: "新城市", tipo: "cidade", regiao: "Higashi-Mikawa", url: HAGUMIN + "?id=49", bairros: {} },
         "Tahara":      { nome: "Tahara", jp: "田原市", tipo: "cidade", regiao: "Higashi-Mikawa", url: HAGUMIN + "?id=50", bairros: {} },
         "Shitara":     { nome: "Shitara", jp: "設楽町", tipo: "vila", regiao: "Higashi-Mikawa", url: HAGUMIN + "?id=51", bairros: {} },
-        "Toei":        { nome: "Tōei", jp: "東栄町", tipo: "vila", regiao: "Higashi-Mikawa", url: HAGUMIN + "?id=52", bairros: {} },
+        /* Tōei: 6 distritos oficiais (fonte: PDF do site da cidade, syuusyuubasyo3.pdf).
+           Não queimável/plástico são COLETADOS EM SETE DÍAS ALTERNADOS (隔週) —
+           o campo "nota" avisa o usuário e o app exibe como banner no calendário. */
+        "Toei":        { nome: "Tōei", jp: "東栄町", tipo: "vila", regiao: "Higashi-Mikawa", url: "https://www.town.toei.aichi.jp/1127.htm", bairros: {
+          "御殿地区": {
+            queimavel: ["火", "金"], naoQueimavel: ["火"], plastico: ["火"],
+            pet: ["第2火"], perigoso: ["第2火"],
+            nota: "Queimável: terças e sextas. Não queimável e plástico: só terças, em semanas alternadas (隔週). 2ª terça de cada mês: PET, brancos (tray) e baterias. Confira a semana exata no calendário oficial da cidade."
+          },
+          "本郷地区": {
+            queimavel: ["火", "金"], naoQueimavel: ["火", "金"], plastico: ["火", "金"],
+            pet: ["第2火"], perigoso: ["第2火"],
+            nota: "Queimável: terças e sextas. Não queimável e plástico: terças e sextas, em semanas alternadas (隔週). 2ª terça de cada mês: PET, brancos (tray) e baterias. Confira a semana exata no calendário oficial da cidade."
+          },
+          "下川地区": {
+            queimavel: ["火", "金"], naoQueimavel: ["金"], plastico: ["金"],
+            pet: ["第2火"], perigoso: ["第2火"],
+            nota: "Queimável: terças e sextas. Não queimável e plástico: só sextas, em semanas alternadas (隔週). 2ª terça de cada mês: PET, brancos (tray) e baterias. Confira a semana exata no calendário oficial da cidade."
+          },
+          "園地区": {
+            queimavel: ["火", "金"], naoQueimavel: ["金"], plastico: ["金"],
+            pet: ["第2火"], perigoso: ["第2火"],
+            nota: "Queimável: terças e sextas. Não queimável e plástico: só sextas, em semanas alternadas (隔週). 2ª terça de cada mês: PET, brancos (tray) e baterias. Confira a semana exata no calendário oficial da cidade."
+          },
+          "三輪地区": {
+            queimavel: ["火", "金"], naoQueimavel: ["火", "金"], plastico: ["火", "金"],
+            pet: ["第2火"], perigoso: ["第2火"],
+            nota: "Queimável: terças e sextas. Não queimável e plástico: terças e sextas, em semanas alternadas (隔週). 2ª terça de cada mês: PET, brancos (tray) e baterias. Em alguns pontos de coleta, terça é só queimável. Confira o calendário oficial da cidade."
+          },
+          "振草地区": {
+            queimavel: ["火", "金"], naoQueimavel: ["火"], plastico: ["火"],
+            pet: ["第2火"], perigoso: ["第2火"],
+            nota: "Queimável: terças e sextas. Não queimável e plástico: só terças, em semanas alternadas (隔週). 2ª terça de cada mês: PET, brancos (tray) e baterias. Confira a semana exata no calendário oficial da cidade."
+          }
+        } },
         "Toyone":      { nome: "Toyone", jp: "豊根村", tipo: "vila", regiao: "Higashi-Mikawa", url: HAGUMIN + "?id=53", bairros: {} },
 
         /* ===== Municípios restantes de Owari (montanhas/townships) ===== */

@@ -193,6 +193,15 @@
     el("calLocal").textContent = (m.nome || state.municipio) + " · " + state.bairro;
     el("calTitulo").textContent = MESES_PT[state.mes] + " de " + state.ano;
 
+    // banner opcional (ex.: coleta em semanas alternadas — 隔週)
+    const notaEl = el("calNota");
+    if (b.nota) {
+      notaEl.hidden = false;
+      notaEl.textContent = b.nota;
+    } else {
+      notaEl.hidden = true;
+    }
+
     const grade = el("calGrade");
     grade.innerHTML = "";
 

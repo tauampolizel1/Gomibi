@@ -58,6 +58,11 @@ Para adicionar um bairro com cronograma, edite o arquivo e faça commit:
 }
 ```
 
+Campo opcional **`nota`**: texto exibido como banner no topo do calendário do
+bairro. Use para avisos que os tokens não conseguem expressar — por exemplo,
+coleta em semanas alternadas (`隔週`), que o app mostra como semanal com o
+aviso. Ver Tōei (東栄町) em `data.js` como exemplo.
+
 ### Formato dos tokens de dia
 
 | Token | Significado |
