@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gomibi — Calendário de coleta de lixo (Aichi, Japão)</title>
   <meta name="description" content="Gomibi: calendário de coleta de lixo por município e bairro da província de Aichi, Japão. Site estático, 100% gratuito.">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
   <header class="topbar">
@@ -30,7 +30,7 @@
     <!-- Tela 2: seleção de município -->
     <section id="telaMunicipio" class="tela" hidden>
       <h1 id="tituloMunicipio">Municípios</h1>
-      <p class="lead">Selecione o seu município (市).</p>
+      <p class="lead">Selecione o seu município.</p>
       <input id="buscaMunicipio" class="busca" type="search" placeholder="Buscar município (ex.: Nagoya, Komaki, Toyota…)" autocomplete="off">
       <div class="lista-municipios" id="listaMunicipios"></div>
     </section>
@@ -38,8 +38,8 @@
     <!-- Tela 3: seleção de bairro -->
     <section id="telaBairro" class="tela" hidden>
       <h1 id="tituloBairro">Bairros</h1>
-      <p class="lead">Selecione o seu bairro / região (地区). Cada bairro pode ter um cronograma diferente.</p>
-      <input id="buscaBairro" class="busca" type="search" placeholder="Buscar bairro / 地区…" autocomplete="off">
+      <p class="lead">Selecione o seu bairro / região. Cada bairro pode ter um cronograma diferente.</p>
+      <input id="buscaBairro" class="busca" type="search" placeholder="Buscar bairro…" autocomplete="off">
       <div class="lista-bairros" id="listaBairros"></div>
       <div id="semBairros" class="aviso" hidden></div>
     </section>
@@ -91,7 +91,7 @@
     <p>Este é um site estático: os dados são editáveis no arquivo <code>data.js</code> do repositório. · <span id="rodapeVersao"></span></p>
   </footer>
 
-  <script src="data.js?v=5"></script>
-  <script src="app.js?v=5"></script>
+  <script src="data.js?v=7"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>

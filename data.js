@@ -58,12 +58,13 @@ const HAGUMIN = "https://hagumin-net.pref.aichi.jp/local/local_detail.html"; // 
 const gomibiData = {
 
   info: {
-    versao: "1.0",
+    versao: "1.1",
     atualizadoEm: "2026-12-24",
     fontes: [
       "https://kamesanapp.firebaseapp.com/ (みんなのごみの日)",
       HAGUMIN,
       "https://www.city.komaki.aichi.jp/admin/soshiki/shiminseikatsu/kankyohozen/1/gomi/5_11/2/5_16/50047.html (calendário oficial de Komaki 2026)",
+      "https://www.town.toei.aichi.jp/1976.htm (regiões e leituras de Tōei)",
       "https://www.city.nagoya.jp/kurashi/gomi/ (Nagoya)"
     ]
   },
@@ -121,7 +122,7 @@ const gomibiData = {
         { item: "Garrafas PET", para: "pet" },
         { item: "Embalagem com comida/restos", para: "queimavel" }
       ],
-      obs: "Em Aichi (ex.: Toyoyama): plástico inclui embalagens, bandejas, isopor e produtos 100% plásticos; itens com espessura ≥ 5 mm, lados > 50 cm ou com metal/baterias NÃO entram. Em Yokohama/Kanagawa a regra é lado mais longo < 50 cm. Sempre confirme no manual do seu município."
+      obs: "Em Aichi (ex.: Toyoyama): plástico inclui embalagens, bandejas, isopor e produtos 100% plásticos; itens com espessura ≥ 5 mm, lados > 50 cm ou com metal/baterias NÃO entram. Sempre confirme no manual do seu município."
     },
     pet: {
       nome: "Garrafas PET", jp: "ペットボトル", emoji: "🧴", cor: "#0288d1",
@@ -201,7 +202,7 @@ const gomibiData = {
       obs: "Em vários municípios de Aichi, metal é coletado junto com PET e perigosos no mesmo dia."
     },
     fragmentavel: {
-      nome: "Lixo de fragmentação (破碎ごみ)", jp: "破砕ごみ", emoji: "⚙️", cor: "#00838f",
+      nome: "Lixo de fragmentação", jp: "破砕ごみ", emoji: "⚙️", cor: "#00838f",
       pode: [
         "Itens que o município fragmenta antes da coleta",
         "Brinquedos de plástico rígido, panelas pequenas",
@@ -230,7 +231,7 @@ const gomibiData = {
       obs: "Itens perigosos geralmente exigem agendamento ou coleta especial. Nunca misture com outro tipo sem confirmar."
     },
     zatsugami: {
-      nome: "Papel misto (雑がみ)", jp: "雑がみ", emoji: "📰", cor: "#558b2f",
+      nome: "Papel misto", jp: "雑がみ", emoji: "📰", cor: "#558b2f",
       pode: [
         "Jornais, revistas, panfletos",
         "Receipts térmicos, papel carbonado",
@@ -242,7 +243,7 @@ const gomibiData = {
         { item: "Papel sujo", para: "queimavel" },
         { item: "Fotos, papel adesivo", para: "naoQueimavel" }
       ],
-      obs: "Em Komaki, 雑がみ é coleta semanal; 古紙古布 (papel e tecido usados) é 2x por mês em dias diferentes."
+      obs: "Em Komaki, o papel misto é coleta semanal; o papel e tecido usados é coletado 2x por mês em dias diferentes."
     },
     koshiKoFu: {
       nome: "Papel e tecido usados", jp: "古紙・古布", emoji: "🧺", cor: "#8d6e63",
@@ -266,7 +267,7 @@ const gomibiData = {
      bairros: cronograma por bairro (preencher conforme fontes oficiais) */
   regicoes: {
     Aichi: {
-      nome: "Aichi (愛知県)", emoji: "🗾",
+      nome: "Aichi", emoji: "🗾",
       municipios: {
 
         /* ===== Região Nagoya ===== */
@@ -284,54 +285,54 @@ const gomibiData = {
           url: "https://www.city.komaki.aichi.jp/admin/soshiki/shiminseikatsu/kankyohozen/1/gomi/5_11/2/5_16/50047.html",
           /* Dados extraídos do calendário oficial de Komaki (2026). */
           bairros: {
-            "曙町":                    D,
-            "池之内":                  B,
-            "市之久田一丁目・二丁目":   H,
-            "入鹿出新田":              F,
-            "岩崎の名鉄路線以西":       C,
-            "岩崎の名鉄路線以東":       I,
-            "岩崎一丁目・五丁目":       C,
-            "岩崎原一丁目・二丁目・三丁目": C,
-            "岩崎原新田":              C,
-            "応時一丁目・二丁目・三丁目・四丁目": A,
-            "大草全域":                B,
-            "大山（小牧）":            A,
-            "大山（篠岡）":            B,
-            "小針一丁目・二丁目・三丁目": H,
-            "掛割町":                  A,
-            "春日寺一丁目・二丁目・三丁目": A,
-            "上末":                    B,
-            "河内屋新田":              F,
-            "川西一丁目・二丁目・三丁目": D,
-            "北外山":                  A,
-            "北外山入鹿新田（みどり台区）": A,
-            "北外山入鹿新田（東町区）":  D,
-            "久保（小松寺区）":         J,
-            "久保一色（久保山団地・田県西団地・田県東団地を除く）": C,
-            "久保一色東一丁目・二丁目":  C,
-            "久保一色南一丁目・二丁目":  C,
-            "久保本町":                C,
-            "小木一丁目・二丁目・三丁目・四丁目・五丁目": E,
-            "小木西一丁目・二丁目・三丁目": E,
-            "小木東一丁目・二丁目・三丁目": E,
-            "小木南一丁目・二丁目・三丁目": E,
-            "古雅一丁目・二丁目・三丁目・四丁目": K,
-            "小牧（山北宿舎を除く）":    D,
-            "小牧一丁目・二丁目・三丁目・四丁目・五丁目（常普請区を除く）": D,
-            "小牧原一丁目・二丁目（南岩崎台区を除く）・三丁目・四丁目": G,
-            "小牧原新田（上記以外）":    D,
-            "小松寺一丁目（久保区）":    C,
-            "小松寺一丁目（久保区以外）・二丁目・三丁目・四丁目・五丁目（小松寺区）": J,
-            "小松寺五丁目（久保区・岩崎東区）": J,
-            "桜井":                    A,
-            "桜井本町":                A,
-            "篠岡一丁目・二丁目・三丁目": K,
-            "下小針天神一丁目・二丁目・三丁目": H,
-            "下小針中島一丁目・二丁目・三丁目": H,
-            "下末":                    B,
-            "常普請一丁目・二丁目・三丁目": H,
-            "城山一丁目・二丁目・三丁目・四丁目・五丁目": L,
-            "新町三丁目の一部（上新町区）": G
+            "曙町": { nome: "Akebono-chō", schedule: D },
+            "池之内": { nome: "Ikenouchi", schedule: B },
+            "市之久田一丁目・二丁目": { nome: "Ichinokuta (1-chōme e 2-chōme)", schedule: H },
+            "入鹿出新田": { nome: "Irukadeshinden", schedule: F },
+            "岩崎の名鉄路線以西": { nome: "Iwazaki (oeste da linha Meitetsu)", schedule: C },
+            "岩崎の名鉄路線以東": { nome: "Iwazaki (leste da linha Meitetsu)", schedule: I },
+            "岩崎一丁目・五丁目": { nome: "Iwazaki (1-chōme e 5-chōme)", schedule: C },
+            "岩崎原一丁目・二丁目・三丁目": { nome: "Iwazakahara (1-chōme, 2-chōme e 3-chōme)", schedule: C },
+            "岩崎原新田": { nome: "Iwazakahara-Shinden", schedule: C },
+            "応時一丁目・二丁目・三丁目・四丁目": { nome: "Ōji (1-chōme, 2-chōme, 3-chōme e 4-chōme)", schedule: A },
+            "大草全域": { nome: "Ōkusa (toda a área)", schedule: B },
+            "大山（小牧）": { nome: "Ōyama (Komaki)", schedule: A },
+            "大山（篠岡）": { nome: "Ōyama (Shio-oka)", schedule: B },
+            "小針一丁目・二丁目・三丁目": { nome: "Obri (1-chōme, 2-chōme e 3-chōme)", schedule: H },
+            "掛割町": { nome: "Kakewari-chō", schedule: A },
+            "春日寺一丁目・二丁目・三丁目": { nome: "Kasuganji (1-chōme, 2-chōme e 3-chōme)", schedule: A },
+            "上末": { nome: "Kamizue", schedule: B },
+            "河内屋新田": { nome: "Kawachiya-Shinden", schedule: F },
+            "川西一丁目・二丁目・三丁目": { nome: "Kawanishi (1-chōme, 2-chōme e 3-chōme)", schedule: D },
+            "北外山": { nome: "Kitatoyama", schedule: A },
+            "北外山入鹿新田（みどり台区）": { nome: "Kitatoyama-Irukashinden (área Midori-dai)", schedule: A },
+            "北外山入鹿新田（東町区）": { nome: "Kitatoyama-Irukashinden (área Higashimachi)", schedule: D },
+            "久保（小松寺区）": { nome: "Kubo (área Komatsudera)", schedule: J },
+            "久保一色（久保山団地・田県西団地・田県東団地を除く）": { nome: "Kubo-issiki (exceto os conjuntos Kuboyama, Takata-Nishi e Takata-Higashi)", schedule: C },
+            "久保一色東一丁目・二丁目": { nome: "Kubo-issiki Higashi (1-chōme e 2-chōme)", schedule: C },
+            "久保一色南一丁目・二丁目": { nome: "Kubo-issiki Minami (1-chōme e 2-chōme)", schedule: C },
+            "久保本町": { nome: "Kubo-honmachi", schedule: C },
+            "小木一丁目・二丁目・三丁目・四丁目・五丁目": { nome: "Koki (1-chōme, 2-chōme, 3-chōme, 4-chōme e 5-chōme)", schedule: E },
+            "小木西一丁目・二丁目・三丁目": { nome: "Koki-Nishi (1-chōme, 2-chōme e 3-chōme)", schedule: E },
+            "小木東一丁目・二丁目・三丁目": { nome: "Koki-Higashi (1-chōme, 2-chōme e 3-chōme)", schedule: E },
+            "小木南一丁目・二丁目・三丁目": { nome: "Koki-Minami (1-chōme, 2-chōme e 3-chōme)", schedule: E },
+            "古雅一丁目・二丁目・三丁目・四丁目": { nome: "Koga (1-chōme, 2-chōme, 3-chōme e 4-chōme)", schedule: K },
+            "小牧（山北宿舎を除く）": { nome: "Komaki (exceto o alojamento de Yamakita)", schedule: D },
+            "小牧一丁目・二丁目・三丁目・四丁目・五丁目（常普請区を除く）": { nome: "Komaki, 1-chōme a 5-chōme (exceto área Jōbushi)", schedule: D },
+            "小牧原一丁目・二丁目（南岩崎台区を除く）・三丁目・四丁目": { nome: "Komakiwara, 1-chōme e 2-chōme (exceto área Iwazaki-Minami), 3-chōme e 4-chōme", schedule: G },
+            "小牧原新田（上記以外）": { nome: "Komakiwara-Shinden (os demais)", schedule: D },
+            "小松寺一丁目（久保区）": { nome: "Komatsudera, 1-chōme (área Kubo)", schedule: C },
+            "小松寺一丁目（久保区以外）・二丁目・三丁目・四丁目・五丁目（小松寺区）": { nome: "Komatsudera, 1-chōme (fora da área Kubo), 2-chōme a 5-chōme (área Komatsudera)", schedule: J },
+            "小松寺五丁目（久保区・岩崎東区）": { nome: "Komatsudera, 5-chōme (áreas Kubo e Iwazaki-Higashi)", schedule: J },
+            "桜井": { nome: "Sakurai", schedule: A },
+            "桜井本町": { nome: "Sakurai-honmachi", schedule: A },
+            "篠岡一丁目・二丁目・三丁目": { nome: "Shio-oka (1-chōme, 2-chōme e 3-chōme)", schedule: K },
+            "下小針天神一丁目・二丁目・三丁目": { nome: "Shimo-Obri-Tenjin (1-chōme, 2-chōme e 3-chōme)", schedule: H },
+            "下小針中島一丁目・二丁目・三丁目": { nome: "Shimo-Obri-Nakashima (1-chōme, 2-chōme e 3-chōme)", schedule: H },
+            "下末": { nome: "Shimizue", schedule: B },
+            "常普請一丁目・二丁目・三丁目": { nome: "Jōbushi (1-chōme, 2-chōme e 3-chōme)", schedule: H },
+            "城山一丁目・二丁目・三丁目・四丁目・五丁目": { nome: "Shiro-yama (1-chōme, 2-chōme, 3-chōme, 4-chōme e 5-chōme)", schedule: L },
+            "新町三丁目の一部（上新町区）": { nome: "Shinmachi, parte do 3-chōme", schedule: G }
           } },
         "Inazawa":     { nome: "Inazawa", jp: "稲沢市", tipo: "cidade", regiao: "Owari", url: HAGUMIN + "?id=7", bairros: {} },
         "Owariasahi":  { nome: "Owariasahi", jp: "尾張旭市", tipo: "cidade", regiao: "Owari", url: HAGUMIN + "?id=8", bairros: {} },
@@ -387,34 +388,40 @@ const gomibiData = {
            o campo "nota" avisa o usuário e o app exibe como banner no calendário. */
         "Toei":        { nome: "Tōei", jp: "東栄町", tipo: "vila", regiao: "Higashi-Mikawa", url: "https://www.town.toei.aichi.jp/1127.htm", bairros: {
           "御殿地区": {
+            nome: "Mino",
             queimavel: ["火", "金"], naoQueimavel: ["火"], plastico: ["火"],
             pet: ["第2火"], perigoso: ["第2火"],
-            nota: "Queimável: terças e sextas. Não queimável e plástico: só terças, em semanas alternadas (隔週). 2ª terça de cada mês: PET, brancos (tray) e baterias. Confira a semana exata no calendário oficial da cidade."
+            nota: "Queimável: terças e sextas. Não queimável e plástico: só terças, em semanas alternadas (隔週). 2ª terça de cada mês: garrafas PET, bandejas brancas e baterias usadas. Confira a semana exata no calendário oficial da cidade."
           },
           "本郷地区": {
+            nome: "Hongo",
             queimavel: ["火", "金"], naoQueimavel: ["火", "金"], plastico: ["火", "金"],
             pet: ["第2火"], perigoso: ["第2火"],
-            nota: "Queimável: terças e sextas. Não queimável e plástico: terças e sextas, em semanas alternadas (隔週). 2ª terça de cada mês: PET, brancos (tray) e baterias. Confira a semana exata no calendário oficial da cidade."
+            nota: "Queimável: terças e sextas. Não queimável e plástico: terças e sextas, em semanas alternadas (隔週). 2ª terça de cada mês: garrafas PET, bandejas brancas e baterias usadas. Confira a semana exata no calendário oficial da cidade."
           },
           "下川地区": {
+            nome: "Shimokawa",
             queimavel: ["火", "金"], naoQueimavel: ["金"], plastico: ["金"],
             pet: ["第2火"], perigoso: ["第2火"],
-            nota: "Queimável: terças e sextas. Não queimável e plástico: só sextas, em semanas alternadas (隔週). 2ª terça de cada mês: PET, brancos (tray) e baterias. Confira a semana exata no calendário oficial da cidade."
+            nota: "Queimável: terças e sextas. Não queimável e plástico: só sextas, em semanas alternadas (隔週). 2ª terça de cada mês: garrafas PET, bandejas brancas e baterias usadas. Confira a semana exata no calendário oficial da cidade."
           },
           "園地区": {
+            nome: "Sono",
             queimavel: ["火", "金"], naoQueimavel: ["金"], plastico: ["金"],
             pet: ["第2火"], perigoso: ["第2火"],
-            nota: "Queimável: terças e sextas. Não queimável e plástico: só sextas, em semanas alternadas (隔週). 2ª terça de cada mês: PET, brancos (tray) e baterias. Confira a semana exata no calendário oficial da cidade."
+            nota: "Queimável: terças e sextas. Não queimável e plástico: só sextas, em semanas alternadas (隔週). 2ª terça de cada mês: garrafas PET, bandejas brancas e baterias usadas. Confira a semana exata no calendário oficial da cidade."
           },
           "三輪地区": {
+            nome: "Miwa",
             queimavel: ["火", "金"], naoQueimavel: ["火", "金"], plastico: ["火", "金"],
             pet: ["第2火"], perigoso: ["第2火"],
-            nota: "Queimável: terças e sextas. Não queimável e plástico: terças e sextas, em semanas alternadas (隔週). 2ª terça de cada mês: PET, brancos (tray) e baterias. Em alguns pontos de coleta, terça é só queimável. Confira o calendário oficial da cidade."
+            nota: "Queimável: terças e sextas. Não queimável e plástico: terças e sextas, em semanas alternadas (隔週). 2ª terça de cada mês: garrafas PET, bandejas brancas e baterias usadas. Em alguns pontos de coleta, terça é só queimável. Confira o calendário oficial da cidade."
           },
           "振草地区": {
+            nome: "Furikusa",
             queimavel: ["火", "金"], naoQueimavel: ["火"], plastico: ["火"],
             pet: ["第2火"], perigoso: ["第2火"],
-            nota: "Queimável: terças e sextas. Não queimável e plástico: só terças, em semanas alternadas (隔週). 2ª terça de cada mês: PET, brancos (tray) e baterias. Confira a semana exata no calendário oficial da cidade."
+            nota: "Queimável: terças e sextas. Não queimável e plástico: só terças, em semanas alternadas (隔週). 2ª terça de cada mês: garrafas PET, bandejas brancas e baterias usadas. Confira a semana exata no calendário oficial da cidade."
           }
         } },
         "Toyone":      { nome: "Toyone", jp: "豊根村", tipo: "vila", regiao: "Higashi-Mikawa", url: HAGUMIN + "?id=53", bairros: {} },

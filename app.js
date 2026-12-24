@@ -73,7 +73,15 @@
 
   el("btnVoltar").addEventListener("click", () => {
     const alvo = el("btnVoltar").dataset.alvo;
-    if (alvo === "telaCalendario") { mostrarTela("telaBairro"); renderBairros(); }
+    if (alvo === "telaCalendario") {
+      // Reaplica o título do município (após recarregar a página ele volta ao texto estático).
+      const reg = gomibiData.regicoes[state.provincia];
+      const m = reg && reg.municipios ? reg.municipios[state.municipio] : null;
+      const nome = (m && m.nome) || state.municipio;
+      el("tituloBairro").textContent = nome ? nome + " — escolha o bairro" : "Bairros";
+      mostrarTela("telaBairro");
+      renderBairros();
+    }
     else if (alvo === "telaBairro") { mostrarTela("telaMunicipio"); }
     else { mostrarTela("telaProvincia"); }
   });
@@ -93,10 +101,13 @@
         Object.keys(reg.municipios || {}).length + ' municípios · Japão</p></div>';
       card.addEventListener("click", () => {
         state.provincia = chave;
+        state.municipio = null;
+        state.bairro = null;
         el("tituloMunicipio").textContent = reg.nome + " — escolha o município";
         el("buscaMunicipio").value = "";
         renderMunicipios("");
         mostrarTela("telaMunicipio");
+        salvarSelecao();
       });
       grade.appendChild(card);
     });
@@ -117,15 +128,16 @@
       const item = document.createElement("div");
       item.className = "item-lista" + (temDados ? "" : " vazio");
       item.innerHTML =
-        '<span><span class="nome">' + (m.nome || chave) + '</span>' +
-        '<span class="jp">' + (m.jp || "") + '</span></span>' +
+        '<span><span class="nome">' + (m.nome || chave) + '</span></span>' +
         '<span class="badge">' + (temDados ? "calendário disponível" : "consultar site oficial") + '</span>';
       item.addEventListener("click", () => {
         state.municipio = chave;
+        state.bairro = null;
         el("tituloBairro").textContent = (m.nome || chave) + " — escolha o bairro";
         el("buscaBairro").value = "";
         renderBairros("");
         mostrarTela("telaBairro");
+        salvarSelecao();
       });
       lista.appendChild(item);
     });
@@ -160,11 +172,14 @@
     const termo = (filtro || "").toLowerCase();
     let achados = 0;
     chaves.forEach((chave) => {
-      if (termo && !chave.toLowerCase().includes(termo)) return;
+      const b = bairros[chave] || {};
+      const nomeExibe = b.nome || chave; // nome em romaji quando disponível
+      const textoBusca = ((b.nome || "") + " " + chave).toLowerCase();
+      if (termo && !textoBusca.includes(termo)) return;
       achados++;
       const item = document.createElement("div");
       item.className = "item-lista";
-      item.innerHTML = '<span><span class="nome">' + chave + '</span></span><span class="badge">ver calendário</span>';
+      item.innerHTML = '<span><span class="nome">' + nomeExibe + '</span></span><span class="badge">ver calendário</span>';
       item.addEventListener("click", () => {
         state.bairro = chave;
         const hoje = new Date();
@@ -172,6 +187,7 @@
         state.mes = hoje.getMonth();
         renderCalendario();
         mostrarTela("telaCalendario");
+        salvarSelecao();
       });
       lista.appendChild(item);
     });
@@ -190,7 +206,7 @@
     const m = gomibiData.regicoes[state.provincia].municipios[state.municipio];
     const b = m.bairros[state.bairro] || {};
     const schedule = b.schedule || b.cronograma || b;
-    el("calLocal").textContent = (m.nome || state.municipio) + " · " + state.bairro;
+    el("calLocal").textContent = (m.nome || state.municipio) + " · " + (b.nome || state.bairro);
     el("calTitulo").textContent = MESES_PT[state.mes] + " de " + state.ano;
 
     // banner opcional (ex.: coleta em semanas alternadas — 隔週)
@@ -301,8 +317,10 @@
 
   function abrirDia(d, cats) {
     const data = new Date(state.ano, state.mes, d);
+    const m = gomibiData.regicoes[state.provincia].municipios[state.municipio];
+    const b = m.bairros[state.bairro] || {};
     el("modalDiaTitulo").textContent = fmtData.format(data);
-    el("modalDiaSub").textContent = "Coletas neste dia em " + state.bairro + ".";
+    el("modalDiaSub").textContent = "Coletas neste dia em " + (b.nome || state.bairro) + ".";
     const lista = el("modalDiaLista");
     lista.innerHTML = "";
     cats.forEach((cat) => {
@@ -312,8 +330,7 @@
       chip.className = "chip-cat";
       chip.innerHTML =
         '<span class="emoji">' + c.emoji + '</span>' +
-        '<span class="nome">' + c.nome + '</span>' +
-        '<span class="jp">' + c.jp + '</span>';
+        '<span class="nome">' + c.nome + '</span>';
       chip.style.borderLeft = "4px solid " + c.cor;
       chip.addEventListener("click", () => abrirCategoria(cat));
       lista.appendChild(chip);
@@ -328,7 +345,7 @@
     header.style.background = c.cor;
     header.innerHTML =
       '<span class="emoji">' + c.emoji + '</span>' +
-      '<div><h2>' + c.nome + '</h2><span class="jp">' + c.jp + '</span></div>';
+      '<div><h2>' + c.nome + '</h2></div>';
     const pode = el("modalCatPode");
     pode.innerHTML = c.pode.map((p) => "<li>" + p + "</li>").join("");
     const naoPode = el("modalCatNaoPode");
@@ -357,10 +374,61 @@
     }
   });
 
+  /* ---------- persistência da seleção (localStorage) ---------- */
+  const LS_KEY = "gomibi-selecao";
+
+  function salvarSelecao() {
+    try {
+      localStorage.setItem(LS_KEY, JSON.stringify({
+        provincia: state.provincia,
+        municipio: state.municipio,
+        bairro: state.bairro,
+      }));
+    } catch (e) { /* ex.: modo privado — segue sem persistência */ }
+  }
+
+  // Restaura a última seleção e volta à tela mais profunda válida dos dados atuais.
+  function restaurarSelecao() {
+    let s = null;
+    try { s = JSON.parse(localStorage.getItem(LS_KEY) || "null"); } catch (e) { return false; }
+    const regicoes = gomibiData.regicoes || {};
+    if (!s || !s.provincia || !regicoes[s.provincia]) return false;
+
+    const reg = regicoes[s.provincia];
+    state.provincia = s.provincia;
+    el("tituloMunicipio").textContent = reg.nome + " — escolha o município";
+    el("buscaMunicipio").value = "";
+    renderMunicipios("");
+
+    const municipios = reg.municipios || {};
+    if (!s.municipio || !municipios[s.municipio]) {
+      mostrarTela("telaMunicipio");
+      return true;
+    }
+    const m = municipios[s.municipio];
+    state.municipio = s.municipio;
+    renderBairros("");
+
+    const bairros = m.bairros || {};
+    if (!s.bairro || !bairros[s.bairro]) {
+      mostrarTela("telaBairro");
+      return true;
+    }
+    state.bairro = s.bairro;
+    const hoje = new Date();
+    state.ano = hoje.getFullYear();
+    state.mes = hoje.getMonth();
+    renderCalendario();
+    mostrarTela("telaCalendario");
+    return true;
+  }
+
   /* ---------- inicialização ---------- */
   el("rodapeVersao").textContent = gomibiData.info
     ? "dados v" + gomibiData.info.versao + " · atualizado em " + gomibiData.info.atualizadoEm
     : "";
   renderProvincias();
-  mostrarTela("telaProvincia");
+  if (!restaurarSelecao()) {
+    mostrarTela("telaProvincia");
+  }
 })();
