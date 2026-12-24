@@ -2,6 +2,8 @@
 
 Calendário de coleta de lixo por **município e bairro** da província de **Aichi (愛知県)**, Japão — em português, 100% estático (HTML, CSS e JavaScript puro, sem frameworks e sem backend).
 
+**Site publicado:** <https://tauampolizel1.github.io/Gomibi/>
+
 ## Como rodar localmente
 
 Opção 1 — abrir direto no navegador:
