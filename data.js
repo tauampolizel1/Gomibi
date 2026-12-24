@@ -383,45 +383,56 @@ const gomibiData = {
         "Shinshiro":   { nome: "Shinshiro", jp: "新城市", tipo: "cidade", regiao: "Higashi-Mikawa", url: HAGUMIN + "?id=49", bairros: {} },
         "Tahara":      { nome: "Tahara", jp: "田原市", tipo: "cidade", regiao: "Higashi-Mikawa", url: HAGUMIN + "?id=50", bairros: {} },
         "Shitara":     { nome: "Shitara", jp: "設楽町", tipo: "vila", regiao: "Higashi-Mikawa", url: HAGUMIN + "?id=51", bairros: {} },
-        /* Tōei: 6 distritos oficiais (fonte: PDF do site da cidade, syuusyuubasyo3.pdf).
-           Não queimável/plástico são COLETADOS EM SETE DÍAS ALTERNADOS (隔週) —
-           o campo "nota" avisa o usuário e o app exibe como banner no calendário. */
+        /* Tōei: 6 distritos oficiais (fonte: PDFs do site da cidade — aviso de coleta
+           e syuusyuubasyo3.pdf). Queimável: toda terça e sexta em todos os distritos;
+           garrafas PET, bandejas brancas e baterias: 2ª terça de cada mês (regra oficial).
+           Não queimável + plástico: em semanas alternadas (隔週) — o campo "alternado"
+           atribui o tipo pela semana do mês (weekOfMonth: dias 1–7 = semana 1,
+           8–14 = semana 2, …): semanas 1/3 → tipoA, semanas 2/4 → tipoB.
+           O calendário oficial não indica qual semana cai em qual; o "nota" pede
+           para o usuário conferir. */
         "Toei":        { nome: "Tōei", jp: "東栄町", tipo: "vila", regiao: "Higashi-Mikawa", url: "https://www.town.toei.aichi.jp/1127.htm", bairros: {
           "御殿地区": {
             nome: "Mino",
-            queimavel: ["火", "金"], naoQueimavel: ["火"], plastico: ["火"],
+            queimavel: ["火", "金"],
             pet: ["第2火"], perigoso: ["第2火"],
-            nota: "Queimável: terças e sextas. Não queimável e plástico: só terças, em semanas alternadas (隔週). 2ª terça de cada mês: garrafas PET, bandejas brancas e baterias usadas. Confira a semana exata no calendário oficial da cidade."
+            alternado: { dias: ["火"], semanasA: [1, 3], tipoA: "naoQueimavel", semanasB: [2, 4], tipoB: "plastico" },
+            nota: "Queimável: toda terça e sexta. Não queimável e plástico: em semanas alternadas, só na terça — semanas 1 e 3 → não queimável; semanas 2 e 4 → plástico. Garrafas PET, bandejas brancas e baterias usadas: 2ª terça de cada mês. A divisão por semanas é uma estimativa; confira o calendário oficial da cidade."
           },
           "本郷地区": {
             nome: "Hongo",
-            queimavel: ["火", "金"], naoQueimavel: ["火", "金"], plastico: ["火", "金"],
+            queimavel: ["火", "金"],
             pet: ["第2火"], perigoso: ["第2火"],
-            nota: "Queimável: terças e sextas. Não queimável e plástico: terças e sextas, em semanas alternadas (隔週). 2ª terça de cada mês: garrafas PET, bandejas brancas e baterias usadas. Confira a semana exata no calendário oficial da cidade."
+            alternado: { dias: ["火", "金"], semanasA: [1, 3], tipoA: "naoQueimavel", semanasB: [2, 4], tipoB: "plastico" },
+            nota: "Queimável: toda terça e sexta. Não queimável e plástico: em semanas alternadas, na terça e na sexta — semanas 1 e 3 → não queimável; semanas 2 e 4 → plástico. Garrafas PET, bandejas brancas e baterias usadas: 2ª terça de cada mês. A divisão por semanas é uma estimativa; confira o calendário oficial da cidade."
           },
           "下川地区": {
             nome: "Shimokawa",
-            queimavel: ["火", "金"], naoQueimavel: ["金"], plastico: ["金"],
+            queimavel: ["火", "金"],
             pet: ["第2火"], perigoso: ["第2火"],
-            nota: "Queimável: terças e sextas. Não queimável e plástico: só sextas, em semanas alternadas (隔週). 2ª terça de cada mês: garrafas PET, bandejas brancas e baterias usadas. Confira a semana exata no calendário oficial da cidade."
+            alternado: { dias: ["金"], semanasA: [1, 3], tipoA: "naoQueimavel", semanasB: [2, 4], tipoB: "plastico" },
+            nota: "Queimável: toda terça e sexta. Não queimável e plástico: em semanas alternadas, só na sexta — semanas 1 e 3 → não queimável; semanas 2 e 4 → plástico. Garrafas PET, bandejas brancas e baterias usadas: 2ª terça de cada mês. A divisão por semanas é uma estimativa; confira o calendário oficial da cidade."
           },
           "園地区": {
             nome: "Sono",
-            queimavel: ["火", "金"], naoQueimavel: ["金"], plastico: ["金"],
+            queimavel: ["火", "金"],
             pet: ["第2火"], perigoso: ["第2火"],
-            nota: "Queimável: terças e sextas. Não queimável e plástico: só sextas, em semanas alternadas (隔週). 2ª terça de cada mês: garrafas PET, bandejas brancas e baterias usadas. Confira a semana exata no calendário oficial da cidade."
+            alternado: { dias: ["金"], semanasA: [1, 3], tipoA: "naoQueimavel", semanasB: [2, 4], tipoB: "plastico" },
+            nota: "Queimável: toda terça e sexta. Não queimável e plástico: em semanas alternadas, só na sexta — semanas 1 e 3 → não queimável; semanas 2 e 4 → plástico. Garrafas PET, bandejas brancas e baterias usadas: 2ª terça de cada mês. A divisão por semanas é uma estimativa; confira o calendário oficial da cidade."
           },
           "三輪地区": {
             nome: "Miwa",
-            queimavel: ["火", "金"], naoQueimavel: ["火", "金"], plastico: ["火", "金"],
+            queimavel: ["火", "金"],
             pet: ["第2火"], perigoso: ["第2火"],
-            nota: "Queimável: terças e sextas. Não queimável e plástico: terças e sextas, em semanas alternadas (隔週). 2ª terça de cada mês: garrafas PET, bandejas brancas e baterias usadas. Em alguns pontos de coleta, terça é só queimável. Confira o calendário oficial da cidade."
+            alternado: { dias: ["火", "金"], semanasA: [1, 3], tipoA: "naoQueimavel", semanasB: [2, 4], tipoB: "plastico" },
+            nota: "Queimável: toda terça e sexta. Não queimável e plástico: em semanas alternadas, na terça e na sexta — semanas 1 e 3 → não queimável; semanas 2 e 4 → plástico. Garrafas PET, bandejas brancas e baterias usadas: 2ª terça de cada mês. Em alguns pontos de coleta, terça é só queimável. A divisão por semanas é uma estimativa; confira o calendário oficial da cidade."
           },
           "振草地区": {
             nome: "Furikusa",
-            queimavel: ["火", "金"], naoQueimavel: ["火"], plastico: ["火"],
+            queimavel: ["火", "金"],
             pet: ["第2火"], perigoso: ["第2火"],
-            nota: "Queimável: terças e sextas. Não queimável e plástico: só terças, em semanas alternadas (隔週). 2ª terça de cada mês: garrafas PET, bandejas brancas e baterias usadas. Confira a semana exata no calendário oficial da cidade."
+            alternado: { dias: ["火"], semanasA: [1, 3], tipoA: "naoQueimavel", semanasB: [2, 4], tipoB: "plastico" },
+            nota: "Queimável: toda terça e sexta. Não queimável e plástico: em semanas alternadas, só na terça — semanas 1 e 3 → não queimável; semanas 2 e 4 → plástico. Garrafas PET, bandejas brancas e baterias usadas: 2ª terça de cada mês. Em alguns pontos de coleta, terça é só queimável. A divisão por semanas é uma estimativa; confira o calendário oficial da cidade."
           }
         } },
         "Toyone":      { nome: "Toyone", jp: "豊根村", tipo: "vila", regiao: "Higashi-Mikawa", url: HAGUMIN + "?id=53", bairros: {} },

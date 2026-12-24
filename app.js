@@ -246,6 +246,23 @@
       });
     });
 
+    /* Bairros com coleta em semanas alternadas (隔週): o campo "alternado" do
+       bairro define em quais dias da semana e em quais semanas do mês cada
+       tipo cai. Semana do mês (weekOfMonth): dias 1–7 = semana 1, 8–14 = 2, … */
+    const alt = b.alternado;
+    if (alt && Array.isArray(alt.dias)) {
+      const totalAlt = diasNoMes(state.ano, state.mes);
+      for (let d = 1; d <= totalAlt; d++) {
+        const jp = JP_DOW[new Date(state.ano, state.mes, d).getDay()];
+        if (!alt.dias.includes(jp)) continue;
+        const semana = Math.ceil(d / 7);
+        const lista = porDia[d] || [];
+        if (alt.semanasA && alt.semanasA.includes(semana) && alt.tipoA) lista.push(alt.tipoA);
+        if (alt.semanasB && alt.semanasB.includes(semana) && alt.tipoB) lista.push(alt.tipoB);
+        porDia[d] = lista;
+      }
+    }
+
     const total = diasNoMes(state.ano, state.mes);
     const primeiroDiaSemana = (new Date(state.ano, state.mes, 1).getDay() + 6) % 7; // 0 = segunda
 
