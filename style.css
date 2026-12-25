@@ -1,10 +1,10 @@
 /* Gomibi — mobile-first */
 :root {
-  --bg: #b8e4ff; /* fundo geral da tela — azul suave, nunca branco */
+  --bg: #d8f3dc; /* fundo geral da tela — verde pastel suave, nunca branco */
   --card: #ffffff;
   --texto: #1f2937;
   --muted: #6b7280;
-  --primaria: #2563eb;
+  --primaria: #40916c;
   --borda: #e5e7eb;
   --sombra: 0 1px 3px rgba(0,0,0,.08), 0 4px 14px rgba(0,0,0,.06);
   --radius: 14px;
@@ -62,10 +62,10 @@ h1 { font-size: 1.35rem; margin: 8px 0 4px; }
 .item-lista:hover { border-color: var(--primaria); }
 .item-lista .nome { font-weight: 600; }
 .item-lista .jp { color: var(--muted); font-size: .8rem; margin-left: 6px; }
-.item-lista .badge { font-size: .75rem; color: var(--muted); background: #eef2f7; border-radius: 8px; padding: 3px 8px; }
-.item-lista.vazio .badge { background: #fdecec; color: #b91c1c; }
+.item-lista .badge { font-size: .75rem; color: var(--muted); background: #e8f5e9; border-radius: 8px; padding: 3px 8px; }
+.item-lista.vazio .badge { background: #d8f3dc; color: #2d6a4f; }
 
-.aviso { background: #fff7ed; border: 1px solid #fdba74; border-radius: var(--radius); padding: 14px; font-size: .9rem; }
+.aviso { background: #e8f5e9; border: 1px solid #95d5b0; border-radius: var(--radius); padding: 14px; font-size: .9rem; }
 .aviso a { color: var(--primaria); font-weight: 600; }
 
 /* Calendário */
@@ -82,21 +82,21 @@ h1 { font-size: 1.35rem; margin: 8px 0 4px; }
   background: url(assets/montanhas.jpg) center / cover no-repeat;
   border-radius: 20px;
   padding: 14px 12px;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, .08), 0 16px 42px rgba(30, 64, 175, .22);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, .08), 0 16px 42px rgba(45, 106, 79, .22);
 }
 @media (min-width: 600px) { #telaCalendario { padding: 18px 16px; } }
 
 /* Card da grade: "vidro" translúcido sobre a foto, com frame colorido sutil */
 .cal-grade {
   background: rgba(255, 255, 255, .58); /* translúcido: o wallpaper aparece através do card */
-  border: 1px solid rgba(37, 99, 235, .3);
+  border: 1px solid rgba(64, 145, 108, .3);
   border-radius: 18px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 1px 2px rgba(15, 23, 42, .06), 0 10px 28px rgba(30, 64, 175, .18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 1px 2px rgba(15, 23, 42, .06), 0 10px 28px rgba(45, 106, 79, .18);
   overflow: hidden;
 }
 .cal-grade .linha-dias { display: grid; grid-template-columns: repeat(7, 1fr); }
-.cal-grade .dia-semana { padding: 8px 2px; text-align: center; font-size: .7rem; font-weight: 700; color: var(--muted); border-bottom: 1px solid rgba(37, 99, 235, .18); }
-.cal-grade .dia-semana.dom { color: #b91c1c; }
+.cal-grade .dia-semana { padding: 8px 2px; text-align: center; font-size: .7rem; font-weight: 700; color: var(--muted); border-bottom: 1px solid rgba(64, 145, 108, .18); }
+.cal-grade .dia-semana.dom { color: #2d6a4f; }
 .cal-grade .dia-semana.sab { color: var(--primaria); }
 .cal-cell {
   min-height: 64px; padding: 4px; border: 1px dashed transparent; display: flex; flex-direction: column; gap: 2px;
@@ -106,12 +106,12 @@ h1 { font-size: 1.35rem; margin: 8px 0 4px; }
 button { font-family: inherit; color: inherit; text-align: left; }
 button.chip-cat { font-size: .9rem; }
 .cal-cell.vazio { cursor: default; background: rgba(148, 163, 184, .14); }
-.cal-cell.com-colleta { background: rgba(37, 99, 235, .1); border-top: 2px solid var(--primaria); }
-/* Dia de hoje: cor de destaque (azul profundo) + selo "hoje" */
+.cal-cell.com-colleta { background: rgba(64, 145, 108, .12); border-top: 2px solid var(--primaria); }
+/* Dia de hoje: cor de destaque (verde profundo suave) + selo "hoje" */
 .cal-cell.hoje {
-  background: linear-gradient(160deg, #3b82f6, #1d4ed8);
-  border-top: 2px solid #93c5fd;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25), 0 6px 18px rgba(29, 78, 216, .38);
+  background: linear-gradient(160deg, #52b788, #2d6a4f);
+  border-top: 2px solid #b7e4c7;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25), 0 6px 18px rgba(45, 106, 79, .38);
 }
 .cal-cell.hoje .num { color: #fff; }
 .cal-cell.hoje::after {
@@ -119,7 +119,7 @@ button.chip-cat { font-size: .9rem; }
   color: #fff; background: rgba(255, 255, 255, .22); border-radius: 8px; padding: 1px 6px;
 }
 .cal-cell .icones .mais { color: #6b7280; }
-.cal-cell.hoje .icones .mais { color: #dbeafe; }
+.cal-cell.hoje .icones .mais { color: #d8f3dc; }
 .cal-cell .num { font-size: .8rem; font-weight: 700; color: #374151; } /* mais escuro: legível sobre a foto */
 .cal-cell .icones { display: flex; flex-wrap: wrap; gap: 2px; font-size: .95rem; line-height: 1; }
 .cal-legenda { font-size: .8rem; color: #4b5563; margin-top: 10px; }
@@ -152,7 +152,7 @@ button.chip-cat { font-size: .9rem; }
 .lista-check li::before { content: "✅ "; }
 .lista-x li::before { content: "🚫 "; }
 .lista-x li .para { color: var(--muted); font-size: .8rem; display: block; }
-.modal-obs { background: #f0f9ff; border-left: 3px solid var(--primaria); padding: 10px; border-radius: 8px; font-size: .85rem; }
+.modal-obs { background: #e8f5e9; border-left: 3px solid var(--primaria); padding: 10px; border-radius: 8px; font-size: .85rem; }
 
 /* Configurações (engrenagem ⚙️) */
 .btn-config {
@@ -175,9 +175,9 @@ button.chip-cat { font-size: .9rem; }
 .cfg-detalhes { margin-top: 10px; }
 .cfg-detalhes .aviso { margin: 8px 0 0; padding: 10px; font-size: .85rem; }
 .cfg-site { margin: 12px 0 0; font-size: .8rem; color: var(--muted); }
-.cfg-site code { background: #eef2f7; padding: 2px 6px; border-radius: 6px; }
+.cfg-site code { background: #e8f5e9; padding: 2px 6px; border-radius: 6px; }
 #btnVoltarCalendario { margin: 0 0 12px; }
 
-.rodape { background: #111827; color: #d1d5db; padding: 16px; font-size: .8rem; text-align: center; }
+.rodape { background: #1b4332; color: #d1d5db; padding: 16px; font-size: .8rem; text-align: center; }
 .rodape p { margin: 4px 0; }
-.rodape code { background: #374151; padding: 2px 6px; border-radius: 6px; }
+.rodape code { background: rgba(255, 255, 255, .14); padding: 2px 6px; border-radius: 6px; }
