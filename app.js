@@ -222,14 +222,7 @@
     el("calLocal").textContent = (m.nome || state.municipio) + " · " + (b.nome || state.bairro);
     el("calTitulo").textContent = MESES_PT[state.mes] + " de " + state.ano;
 
-    // banner opcional (ex.: coleta em semanas alternadas — 隔週)
-    const notaEl = el("calNota");
-    if (b.nota) {
-      notaEl.hidden = false;
-      notaEl.textContent = b.nota;
-    } else {
-      notaEl.hidden = true;
-    }
+
 
     const grade = el("calGrade");
     grade.innerHTML = "";
@@ -506,9 +499,30 @@
   });
   el("btnFecharConfig").addEventListener("click", () => { el("modalConfig").hidden = true; });
 
+  // "Detalhes da coleta": a nota do bairro atual (antes era o banner no topo do
+  // calendário) agora vive dentro da config, atrás deste botão.
+  function fecharDetalhes() {
+    el("detalhesColeta").hidden = true;
+    el("btnDetalhesColeta").setAttribute("aria-expanded", "false");
+  }
+  el("btnDetalhesColeta").addEventListener("click", () => {
+    const alvo = el("detalhesColeta");
+    if (alvo.hidden) {
+      const reg = gomibiData.regicoes[state.provincia];
+      const m = reg && reg.municipios ? reg.municipios[state.municipio] : null;
+      const b = m && m.bairros ? m.bairros[state.bairro] : null;
+      alvo.textContent = (b && b.nota) ? b.nota : "Este bairro não tem notas adicionais de coleta.";
+      alvo.hidden = false;
+      el("btnDetalhesColeta").setAttribute("aria-expanded", "true");
+    } else {
+      fecharDetalhes();
+    }
+  });
+
   // "Alterar região": volta ao fluxo de seleção. A seleção anterior permanece
   // salva até a nova confirmação (clicar num bairro), então é possível voltar atrás.
   el("btnAlterarRegiao").addEventListener("click", () => {
+    fecharDetalhes(); // a região vai mudar: esconde a nota anterior
     el("modalConfig").hidden = true;
     mostrarTela("telaProvincia");
   });
@@ -518,6 +532,7 @@
     clearSelection();
     temSelecao = false;
     selecaoAtiva = null;
+    fecharDetalhes();
     el("modalConfig").hidden = true;
     mostrarTela("telaProvincia");
   });

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gomibi — Calendário de coleta de lixo (Aichi, Japão)</title>
   <meta name="description" content="Gomibi: calendário de coleta de lixo por município e bairro da província de Aichi, Japão. Site estático, 100% gratuito.">
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
   <header class="topbar">
@@ -60,7 +60,7 @@
           <button id="btnMesProximo" class="btn-nav" aria-label="Próximo mês">›</button>
         </div>
       </div>
-      <p id="calNota" class="aviso" hidden></p>
+
       <div class="cal-grade" id="calGrade"></div>
       <p class="cal-legenda" id="calLegenda"></p>
     </section>
@@ -95,21 +95,26 @@
         <h2>⚙️ Configurações</h2>
         <p class="modal-sub">Região selecionada:</p>
         <p id="cfgRegiao" class="cfg-regiao"></p>
+        <div class="cfg-detalhes">
+          <button id="btnDetalhesColeta" class="btn-suave" type="button" aria-expanded="false">Detalhes da coleta</button>
+          <div id="detalhesColeta" class="aviso" hidden></div>
+        </div>
         <div class="cfg-acoes">
           <button id="btnAlterarRegiao" class="btn-primario" type="button">Alterar região</button>
           <button id="btnLimparSelecao" class="btn-suave" type="button">Limpar seleção</button>
           <button id="btnFecharConfig" class="btn-suave" type="button">Fechar</button>
         </div>
+        <p class="cfg-site">Este é um site estático: os dados são editáveis no arquivo <code>data.js</code> do repositório. · <span id="rodapeVersao"></span></p>
       </div>
     </div>
   </main>
 
   <footer class="rodape">
     <p>⚠️ Os dados são baseados em fontes oficiais e podem sofrer alterações. Consulte sempre o site do seu município.</p>
-    <p>Este é um site estático: os dados são editáveis no arquivo <code>data.js</code> do repositório. · <span id="rodapeVersao"></span></p>
+
   </footer>
 
-  <script src="data.js?v=11"></script>
-  <script src="app.js?v=11"></script>
+  <script src="data.js?v=12"></script>
+  <script src="app.js?v=12"></script>
 </body>
 </html>

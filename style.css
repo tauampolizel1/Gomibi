@@ -172,6 +172,10 @@ button.chip-cat { font-size: .9rem; }
 .btn-primario:hover { filter: brightness(1.1); }
 .cfg-regiao { font-weight: 700; font-size: 1.05rem; margin: 4px 0 14px; }
 .cfg-acoes { display: flex; gap: 8px; flex-wrap: wrap; }
+.cfg-detalhes { margin-top: 10px; }
+.cfg-detalhes .aviso { margin: 8px 0 0; padding: 10px; font-size: .85rem; }
+.cfg-site { margin: 12px 0 0; font-size: .8rem; color: var(--muted); }
+.cfg-site code { background: #eef2f7; padding: 2px 6px; border-radius: 6px; }
 #btnVoltarCalendario { margin: 0 0 12px; }
 
 .rodape { background: #111827; color: #d1d5db; padding: 16px; font-size: .8rem; text-align: center; }
