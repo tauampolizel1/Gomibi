@@ -311,7 +311,7 @@
       if (cats.length > 4) {
         const mais = document.createElement("span");
         mais.textContent = "+" + (cats.length - 4);
-        mais.style.color = "#6b7280";
+        mais.className = "mais"; // cor vem do style.css (muda no destaque de hoje)
         icones.appendChild(mais);
       }
       cell.appendChild(icones);
