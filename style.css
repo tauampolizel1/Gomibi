@@ -88,7 +88,7 @@ h1 { font-size: 1.35rem; margin: 8px 0 4px; }
 
 /* Card da grade: "vidro" translúcido sobre a foto, com frame colorido sutil */
 .cal-grade {
-  background: rgba(255, 255, 255, .86);
+  background: rgba(255, 255, 255, .58); /* translúcido: o wallpaper aparece através do card */
   border: 1px solid rgba(37, 99, 235, .3);
   border-radius: 18px;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 1px 2px rgba(15, 23, 42, .06), 0 10px 28px rgba(30, 64, 175, .18);
@@ -120,9 +120,9 @@ button.chip-cat { font-size: .9rem; }
 }
 .cal-cell .icones .mais { color: #6b7280; }
 .cal-cell.hoje .icones .mais { color: #dbeafe; }
-.cal-cell .num { font-size: .8rem; font-weight: 700; color: var(--muted); }
+.cal-cell .num { font-size: .8rem; font-weight: 700; color: #374151; } /* mais escuro: legível sobre a foto */
 .cal-cell .icones { display: flex; flex-wrap: wrap; gap: 2px; font-size: .95rem; line-height: 1; }
-.cal-legenda { font-size: .8rem; color: var(--muted); margin-top: 10px; }
+.cal-legenda { font-size: .8rem; color: #4b5563; margin-top: 10px; }
 
 /* Modal */
 .modal[hidden] { display: none; }
