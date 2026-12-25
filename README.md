@@ -114,6 +114,15 @@ oficial do município — o app é tolerante a dados ausentes.
 Este é um site estático e comunitário: os dados são editáveis no arquivo
 `data.js` do repositório e podem ser corrigidos a qualquer momento.
 
+## Instalação no iPhone
+
+1. Abra o app no **Safari**.
+2. Toque no botão **Compartilhar** (⬆️).
+3. Role e toque em **Adicionar à Tela de Início**.
+4. Confirme o nome **Gomibi** e toque em **Adicionar**.
+
+O app abrirá em tela cheia, com o ícone do app.
+
 ## Histórico de mudanças
 
 ### 25/12/2026 — rollback da versão nova do app

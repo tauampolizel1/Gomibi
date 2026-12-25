@@ -1,0 +1,26 @@
+{
+  "name": "Gomibi - Calendário de Coleta de Lixo",
+  "short_name": "Gomibi",
+  "description": "Calendário de coleta de lixo para a província de Aichi, Japão.",
+  "start_url": "/Gomibi/",
+  "scope": "/Gomibi/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#b8e4ff",
+  "theme_color": "#2563eb",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
