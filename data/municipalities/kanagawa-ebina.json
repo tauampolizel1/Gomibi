@@ -1,0 +1,303 @@
+{
+  "schema": "gomibi.municipality.v1",
+  "municipality": {
+    "id": "kanagawa.ebina",
+    "prefecture": { "id": "kanagawa", "code": "14", "name_ja": "神奈川県", "name_pt": "Kanagawa" },
+    "name_ja": "海老名市",
+    "name_pt": "Ebina (cidade de Ebina)",
+    "official_url": "https://www.city.ebina.kanagawa.jp/guide/kurashi/wakekata/1012417.html",
+    "retrieved_at": "2026-12-23",
+    "verified_against": [
+      "https://www.city.ebina.kanagawa.jp/guide/kurashi/wakekata/1012417.html (página oficial dos calendários por região, 23/12/2026)",
+      "PDFs oficiais '地区別収集カレンダー' (1) Higashi-Kashiwaya e (6) Sugikubo, extraídos com pdftotext -bbox em 23/12/2026",
+      "https://xn--38j9d.com/areas/kanagawa/14215-ebina/ (agregador gomi.com, calendários mensais das 4 regiões restantes, 23/12/2026)"
+    ],
+    "notes_pt": [
+      "Desde 30/09/2019, o lixo queimável (燃やせるごみ) é coletado porta a porta (戸別収集) em toda a cidade — confirmado na página oficial.",
+      "Desde 30/09/2019 há o projeto-modelo 'coleta quinzenal de recicláveis' + 'folhas/ervas no ponto de coleta' (資源物の隔週収集・落ち葉・雑草の集積所収集).",
+      "Calendários oficiais (PDFs das regiões 1 e 6) indicam a semana explicitamente (ex.: '第2、4、5火曜'), então NÃO há pergunta de paridade ao usuário para Ebina — diferente de Toei-cho.",
+      "Regiões 2–5: PDFs oficiais são apenas imagem (sem texto extraível); dados obtidos via agregador gomi.com e cross-check com a estrutura oficial dos calendários.",
+      "Próximo passo: colocar o lixo até as 8h30 do dia de coleta (deadline oficial da página)."
+    ]
+  },
+  "waste_types": [
+    {
+      "id": "burnable",
+      "label_ja": "燃やせるごみ",
+      "label_pt": "Queimável",
+      "bag": "saco designado laranja",
+      "place": "door_to_door",
+      "examples": ["Lixo orgânico", "Papel sujo/manchado", "Clopa", "Óleo de cozinha (absorvido/solidificado)"],
+      "tips_pt": "Saco designado laranja. Coleta em sua casa (戸別収集, desde set/2019). Escorra bem a umidade; óleo de cozinha: absorva em papel ou use solidificante."
+    },
+    {
+      "id": "non_burnable",
+      "label_ja": "燃やせないごみ",
+      "label_pt": "Não queimável",
+      "bag": "saco designado azul-claro",
+      "place": "station",
+      "examples": ["Cerâmica", "Metal maior que 30cm? (verificar)", "Itens que não cabem nas outras categorias"],
+      "tips_pt": "Saco designado azul-claro. Um tipo de item por saco; sprays: use até o fim e remova tampa/bocal, sem furar."
+    },
+    {
+      "id": "cans_bottles",
+      "label_ja": "缶・びん",
+      "label_pt": "Latas · Garrafas",
+      "bag": "transparente/semitransparente",
+      "place": "station",
+      "examples": ["Latas de alumínio/ferro", "Garrafas de vidro (ichishō, cerveja, verde)"],
+      "tips_pt": "Lave e seque. Amasse latas de alumínio; garrafas de vidro: remova tampas e rótulos."
+    },
+    {
+      "id": "household_metal",
+      "label_ja": "家庭用金物類",
+      "label_pt": "Metais domésticos",
+      "bag": "transparente/semitransparente",
+      "place": "station",
+      "examples": ["Panelas", "Ferramentas", "Pequenos metais"],
+      "tips_pt": "Metais domésticos de tamanho médio/pequeno. Limpe antes de sair."
+    },
+    {
+      "id": "other_plastic",
+      "label_ja": "その他プラスチック",
+      "label_pt": "Outros plásticos",
+      "bag": "transparente/semitransparente",
+      "place": "station",
+      "examples": ["Plásticos não-embalagem (brinquedos, etc.)"],
+      "tips_pt": "Plásticos diversos que não são embalagem nem container. Lave quando possível."
+    },
+    {
+      "id": "container_plastic",
+      "label_ja": "容器包装プラスチック",
+      "label_pt": "Plástico de embalagens",
+      "bag": "transparente/semitransparente",
+      "place": "station",
+      "examples": ["Copos, trays, filmes (wrap)", "Etiquetas de produtos", "Tapas plásticas de latas"],
+      "tips_pt": "Embalagens plásticas: lave e seque. Etiquetas removidas dos produtos vão para esta categoria."
+    },
+    {
+      "id": "pet_bottle",
+      "label_ja": "ペットボトル",
+      "label_pt": "PET",
+      "bag": "transparente/semitransparente",
+      "place": "station",
+      "examples": ["Garrafas de bebidas PET"],
+      "tips_pt": "Remova tampa e rótulo, lave, seque e não amasse."
+    },
+    {
+      "id": "paper",
+      "label_ja": "紙",
+      "label_pt": "Papel",
+      "bag": "com barbante (amarre)",
+      "place": "station",
+      "examples": ["Papel sem estampa", "Caixas de papelão", "Jornais/revistas"],
+      "tips_pt": "Amarre com barbante. Papel manchado/sujo = queimável. Papelão: desassemblar e amassar."
+    },
+    {
+      "id": "cloth",
+      "label_ja": "布",
+      "label_pt": "Roupas · Tecidos",
+      "bag": "transparente/semitransparente ou amarre",
+      "place": "station",
+      "examples": ["Roupas", "Tecidos em geral"],
+      "tips_pt": "Limpos e secos. Amarre em bundle ou coloque em saco transparente."
+    },
+    {
+      "id": "oil",
+      "label_ja": "使用済み食用油",
+      "label_pt": "Óleo usado",
+      "bag": "garrafa/contêiner próprio",
+      "place": "station",
+      "examples": ["Óleo de cozinha usado"],
+      "tips_pt": "Absorva com papel ou use solidificante; nunca despeje na pia. Coloque no dia de coleta (junto ao plástico de embalagens)."
+    },
+    {
+      "id": "lamp_battery",
+      "label_ja": "蛍光管・電球・乾電池",
+      "label_pt": "Lâmpadas · Pilhas",
+      "bag": "transparente/semitransparente",
+      "place": "station",
+      "examples": ["Fluorescentes", "Lâmpadas", "Pilhas alcalinas/manganese", "Pilhas recarregáveis (terminais isolados)"],
+      "tips_pt": "Isole os terminais das pilhas recarregáveis com fita. Fluorescentes com cuidado (contém mercúrio)."
+    },
+    {
+      "id": "small_appliance",
+      "label_ja": "小型電気製品",
+      "label_pt": "Eletro pequenos",
+      "bag": "transparente/semitransparente",
+      "place": "station",
+      "examples": ["Celular", "Câmera", "Secador", "Pequenos elétricos"],
+      "tips_pt": "Remova baterias (isolando terminais) quando possível. Itens grandes = coleta com reserva."
+    }
+  ],
+  "seasonal": {
+    "fallen_leaves_weeds": {
+      "label_ja": "落ち葉・雑草",
+      "label_pt": "Folhas · Ervas (sazonal)",
+      "place": "station",
+      "schedule_note_pt": "Região Higashi-Kashiwaya: terça 1ª e 3ª. Região Sugikubo: segunda 2ª e 4ª. Fora das semanas indicadas, não há coleta.",
+      "tips_pt": "Sazonal (primavera/outono). Não aparece no calendário mensal do app."
+    }
+  },
+  "districts": [
+    {
+      "id": "higashi-kashiwaya",
+      "label_ja": "東柏ケ谷・柏ケ谷・望地",
+      "label_pt": "Higashi-Kashiwaya · Kashiwaya · Mochi",
+      "towns_ja": ["東柏ケ谷", "柏ケ谷", "望地"],
+      "schedule": {
+        "burnable": { "days": ["mon", "thu"], "place": "door_to_door" },
+        "non_burnable": { "days": ["tue"], "biweekly": { "parity": "even", "fifth": true }, "place": "station" },
+        "cans_bottles": { "days": ["tue"], "biweekly": { "parity": "even", "fifth": true }, "place": "station" },
+        "household_metal": { "days": ["tue"], "biweekly": { "parity": "even", "fifth": true }, "place": "station" },
+        "other_plastic": { "days": ["tue"], "biweekly": { "parity": "even", "fifth": true }, "place": "station" },
+        "lamp_battery": { "days": ["tue"], "biweekly": { "parity": "even", "fifth": true }, "place": "station" },
+        "small_appliance": { "days": ["tue"], "biweekly": { "parity": "even", "fifth": true }, "place": "station" },
+        "pet_bottle": { "days": ["wed"], "place": "station" },
+        "paper": { "days": ["fri"], "place": "station" },
+        "cloth": { "days": ["fri"], "place": "station" },
+        "container_plastic": { "days": ["sat"], "place": "station" },
+        "oil": { "days": ["sat"], "place": "station" }
+      },
+      "notes_pt": ["Calendário oficial (1): queimável seg+qui porta a porta; não queimável + grupo de recicláveis ter 2ª/4ª/5ª; PET qua; papel/roupa sex; plástico de embalagens+óleo sáb.", "Folhas/ervas (sazonal): ter 1ª e 3ª."]
+    },
+    {
+      "id": "kokubun-minami",
+      "label_ja": "国分南・勝瀬・大谷・浜田町",
+      "label_pt": "Kokubun-Minami · Katsurase · Ōya · Hamadamachi",
+      "towns_ja": ["国分南", "勝瀬", "大谷", "浜田町"],
+      "schedule": {
+        "burnable": { "days": ["mon", "thu"], "place": "door_to_door" },
+        "non_burnable": { "days": ["fri"], "place": "station" },
+        "cans_bottles": { "days": ["fri"], "place": "station" },
+        "household_metal": { "days": ["fri"], "place": "station" },
+        "other_plastic": { "days": ["fri"], "place": "station" },
+        "lamp_battery": { "days": ["fri"], "place": "station" },
+        "small_appliance": { "days": ["fri"], "place": "station" },
+        "pet_bottle": { "days": ["sat"], "place": "station" },
+        "paper": { "days": ["tue"], "place": "station" },
+        "cloth": { "days": ["tue"], "place": "station" },
+        "container_plastic": { "days": ["wed"], "place": "station" },
+        "oil": { "days": ["wed"], "place": "station" }
+      },
+      "notes_pt": ["Calendário (2) via gomi.com: queimável seg+qui; grupo não queimável/recicláveis sex semanal; PET sáb; papel/roupa ter; plástico de embalagens+óleo qua."]
+    },
+    {
+      "id": "kami-imaizumi",
+      "label_ja": "上今泉・国分北",
+      "label_pt": "Kami-Imaizumi · Kokubun-Kita",
+      "towns_ja": ["上今泉", "国分北"],
+      "schedule": {
+        "burnable": { "days": ["tue", "fri"], "place": "door_to_door" },
+        "non_burnable": { "days": ["wed"], "place": "station" },
+        "cans_bottles": { "days": ["wed"], "place": "station" },
+        "household_metal": { "days": ["wed"], "place": "station" },
+        "other_plastic": { "days": ["wed"], "place": "station" },
+        "lamp_battery": { "days": ["wed"], "place": "station" },
+        "small_appliance": { "days": ["wed"], "place": "station" },
+        "pet_bottle": { "days": ["mon"], "place": "station" },
+        "paper": { "days": ["sat"], "place": "station" },
+        "cloth": { "days": ["sat"], "place": "station" },
+        "container_plastic": { "days": ["thu"], "place": "station" },
+        "oil": { "days": ["thu"], "place": "station" }
+      },
+      "notes_pt": ["Calendário (3) via gomi.com: queimável ter+sex; grupo não queimável/recicláveis qua; PET seg; papel/roupa sáb; plástico de embalagens+óleo qui."]
+    },
+    {
+      "id": "shimo-imaizumi",
+      "label_ja": "下今泉・上郷・扇町・泉・めぐみ町・中央・国分寺台",
+      "label_pt": "Shimo-Imaizumi · Kami-Gō · Ōgi-machi · Izumi · Megumi-machi · Chūō · Kokubunji-dai",
+      "towns_ja": ["下今泉", "上郷", "扇町", "泉", "めぐみ町", "中央", "国分寺台"],
+      "schedule": {
+        "burnable": { "days": ["tue", "fri"], "place": "door_to_door" },
+        "non_burnable": { "days": ["sat"], "place": "station" },
+        "cans_bottles": { "days": ["sat"], "place": "station" },
+        "household_metal": { "days": ["sat"], "place": "station" },
+        "other_plastic": { "days": ["sat"], "place": "station" },
+        "lamp_battery": { "days": ["sat"], "place": "station" },
+        "small_appliance": { "days": ["sat"], "place": "station" },
+        "pet_bottle": { "days": ["thu"], "place": "station" },
+        "paper": { "days": ["wed"], "place": "station" },
+        "cloth": { "days": ["wed"], "place": "station" },
+        "container_plastic": { "days": ["mon"], "place": "station" },
+        "oil": { "days": ["mon"], "place": "station" }
+      },
+      "notes_pt": ["Calendário (4) via gomi.com: queimável ter+sex; grupo não queimável/recicláveis sáb; PET qui; papel/roupa qua; plástico de embalagens+óleo seg."]
+    },
+    {
+      "id": "kawaraguchi",
+      "label_ja": "河原口・さつき町・中新田・今里",
+      "label_pt": "Kawaraguchi · Satsuki-machi · Naka-Shinda · Imazumi",
+      "towns_ja": ["河原口", "さつき町", "中新田", "今里"],
+      "schedule": {
+        "burnable": { "days": ["wed", "sat"], "place": "door_to_door" },
+        "non_burnable": { "days": ["thu"], "place": "station" },
+        "cans_bottles": { "days": ["thu"], "place": "station" },
+        "household_metal": { "days": ["thu"], "place": "station" },
+        "other_plastic": { "days": ["thu"], "place": "station" },
+        "lamp_battery": { "days": ["thu"], "place": "station" },
+        "small_appliance": { "days": ["thu"], "place": "station" },
+        "pet_bottle": { "days": ["tue"], "place": "station" },
+        "paper": { "days": ["mon"], "place": "station" },
+        "cloth": { "days": ["mon"], "place": "station" },
+        "container_plastic": { "days": ["fri"], "place": "station" },
+        "oil": { "days": ["fri"], "place": "station" }
+      },
+      "notes_pt": ["Calendário (5) via gomi.com: queimável qua+sáb; grupo não queimável/recicláveis qui; PET ter; papel/roupa seg; plástico de embalagens+óleo sex."]
+    },
+    {
+      "id": "sugikubo",
+      "label_ja": "杉久保・社家・中野・門沢橋・上河内・中河内・本郷",
+      "label_pt": "Sugikubo · Shayā · Nakano · Monzawabashi · Kamikawauchi · Nakakawauchi · Hongo",
+      "towns_ja": ["杉久保", "社家", "中野", "門沢橋", "上河内", "中河内", "本郷"],
+      "schedule": {
+        "burnable": { "days": ["wed", "sat"], "place": "door_to_door" },
+        "non_burnable": { "days": ["mon"], "biweekly": { "parity": "odd", "fifth": true }, "place": "station" },
+        "cans_bottles": { "days": ["mon"], "biweekly": { "parity": "odd", "fifth": true }, "place": "station" },
+        "household_metal": { "days": ["mon"], "biweekly": { "parity": "odd", "fifth": true }, "place": "station" },
+        "other_plastic": { "days": ["mon"], "biweekly": { "parity": "odd", "fifth": true }, "place": "station" },
+        "lamp_battery": { "days": ["mon"], "biweekly": { "parity": "odd", "fifth": true }, "place": "station" },
+        "small_appliance": { "days": ["mon"], "biweekly": { "parity": "odd", "fifth": true }, "place": "station" },
+        "pet_bottle": { "days": ["fri"], "place": "station" },
+        "paper": { "days": ["thu"], "place": "station" },
+        "cloth": { "days": ["thu"], "place": "station" },
+        "container_plastic": { "days": ["tue"], "place": "station" },
+        "oil": { "days": ["tue"], "place": "station" }
+      },
+      "notes_pt": ["Calendário oficial (6): queimável qua+sáb porta a porta; não queimável + grupo de recicláveis seg 1ª/3ª/5ª; PET sex; papel/roupa qui; plástico de embalagens+óleo ter.", "Folhas/ervas (sazonal): seg 2ª e 4ª."]
+    }
+  ],
+  "extras": [
+    {
+      "id": "fallen_leaves_weeds",
+      "label_ja": "落ち葉・雑草",
+      "label_pt": "Folhas · Ervas (sazonal)",
+      "tips_pt": "Sazonal (primavera/outono). Higashi-Kashiwaya: terça 1ª e 3ª. Sugikubo: segunda 2ª e 4ª. No ponto de coleta (projeto-modelo desde set/2019)."
+    },
+    {
+      "id": "pruned_branches",
+      "label_ja": "剪定枝（束ねて）",
+      "label_pt": "Galhos podados (amarrados)",
+      "tips_pt": "Coleta porta a porta com RESERVA: solicite ao town hall (046-235-4912/046-235-4923 ou LINE oficial). Amarre em bundles; reserve com 1 mês de antecedência até 3 dias antes."
+    },
+    {
+      "id": "bulky",
+      "label_ja": "粗大ごみ",
+      "label_pt": "Lixo volumoso",
+      "tips_pt": "Coleta com reserva (telefone/LINE do town hall, 046-231-2111). Há taxa por item; também existe a opção de descarte próprio conforme a lista oficial."
+    }
+  ],
+  "rules": {
+    "deadline_pt": "Coloque o lixo até as 8h30 do dia de coleta.",
+    "holiday_pt": "Em feriados, a coleta acontece no dia útil seguinte (regra geral); fim de ano/início de ano: o town hall anuncia exceções (coleta suspensa em 29/12–03/01, como os feriados da prefeitura).",
+    "bags_pt": "Queimável: saco designado laranja. Não queimável: saco designado azul-claro. Recicláveis: saco transparente/semitransparente por tipo; papel com barbante."
+  },
+  "contacts": [
+    { "org": "海老名市役所（代表）", "phone": "046-231-2111", "address": "〒243-0492 神奈川県海老名市勝瀬175番地の1" },
+    { "org": "環境共生係", "phone": "046-235-4912" },
+    { "org": "廃棄物政策係", "phone": "046-235-4923" }
+  ],
+  "special_periods": {
+    "note_pt": "Prefeitura fechada de 29/12 a 03/01 (e feriados). Nos dias de coleta seguintes a 29/12–03/01 verificar os avisos do town hall: há anos a coleta de recicláveis é suspensa/alternada no fim do ano."
+  }
+}

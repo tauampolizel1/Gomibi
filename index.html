@@ -1,97 +1,618 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Gomibi — Calendário de coleta de lixo (Aichi, Japão)</title>
-  <meta name="description" content="Gomibi: calendário de coleta de lixo por município e bairro da província de Aichi, Japão. Site estático, 100% gratuito.">
-  <link rel="stylesheet" href="style.css?v=8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gomibi ゴミ日</title>
+<style>
+:root{
+  --bg:#f6f7f9; --card:#ffffff; --ink:#1f2937; --muted:#6b7280;
+  --accent:#111827; --line:#e5e7eb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;padding-bottom:76px}
+header{padding:18px 16px 8px;text-align:center;position:relative}
+.gear{position:absolute;right:10px;top:12px;background:none;border:none;font-size:1.3rem;cursor:pointer;padding:6px}
+header h1{font-size:1.35rem;letter-spacing:.5px}
+header .sub{color:var(--muted);font-size:.85rem}
+.wrap{max-width:480px;margin:0 auto;padding:0 12px}
+.view{display:none}
+.view.active{display:block}
+.date-head{font-size:1.05rem;font-weight:600;margin:10px 2px 8px}
+.date-head small{color:var(--muted);font-weight:400}
+.chip{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.chip .ic{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:#fff;flex:none}
+.chip .nm{font-weight:700;font-size:1.05rem}
+.chip .ja{color:var(--muted);font-size:.8rem}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:16px;text-align:center;color:var(--muted)}
+.empty b{color:var(--ink)}
+
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center;cursor:pointer}
+.day .d{font-size:.7rem;color:var(--muted)}
+.day .n{font-size:.95rem;font-weight:700}
+.day .ics{font-size:.95rem;line-height:1.3;margin-top:4px}
+.day.today{outline:2px solid var(--accent)}
+.day.sel{outline:2px solid #2563eb}
+.day-detail{margin-top:10px}
+details.acc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px}
+details.acc summary{font-weight:600;cursor:pointer;display:flex;gap:8px;align-items:center}
+details.acc p{margin-top:8px;color:var(--muted);font-size:.9rem;line-height:1.5}
+btn,.btn{display:inline-block;background:var(--accent);color:#fff;border:none;border-radius:10px;padding:10px 16px;font-size:.95rem;cursor:pointer;margin:4px 4px 0 0}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn.sel{outline:2px solid #2563eb}
+.opt-row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px;max-width:480px;margin:0 auto}
+nav.tabs button{background:none;border:none;color:var(--muted);font-size:.75rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 8px;border-radius:8px}
+nav.tabs button .e{font-size:1.25rem}
+nav.tabs button.on{color:var(--accent);font-weight:700}
+#onboard,#cfg-modal{position:fixed;inset:0;background:var(--bg);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
+#onboard[hidden],#cfg-modal[hidden]{display:none!important}
+#onboard .card,#cfg-modal .card{background:var(--card);border-radius:16px;padding:22px;max-width:420px;width:100%;box-shadow:0 4px 20px rgba(0,0,0,.12)}
+#onboard h2,#cfg-modal h2{margin-bottom:6px}
+#onboard .hint,#cfg-modal .hint{color:var(--muted);font-size:.85rem;margin-bottom:10px}
+#ob-notice[hidden]{display:none!important}
+footer.note{color:var(--muted);font-size:.75rem;text-align:center;padding:10px}
+a{color:#2563eb;display:inline-block;padding:6px 4px}
+</style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <button id="btnVoltar" class="btn-back" hidden aria-label="Voltar">← Voltar</button>
-      <div class="brand">
-        <span class="brand-logo">🗑️</span>
-        <span class="brand-name">Gomibi</span>
-      </div>
-      <span class="brand-sub" id="brandSub">Calendário de coleta · Aichi, Japão</span>
+<header>
+  <h1>Gomibi ゴミ日</h1>
+  <div class="sub" id="muni-name"></div>
+  <button id="cfg-gear" class="gear" aria-label="Configurações" title="Configurações">⚙️</button>
+</header>
+
+<div class="wrap">
+  <section class="view" id="v-semana">
+    <div class="date-head">Esta semana <small id="week-range"></small></div>
+    <div class="week" id="week-grid"></div>
+    <div class="day-detail" id="week-detail"></div>
+  </section>
+
+  <section class="view" id="v-separar">
+    <div class="date-head">Como separar <small>(opcional)</small></div>
+    <div id="sep-list"></div>
+  </section>
+
+  <section class="view" id="v-config">
+    <div class="date-head">Configuração</div>
+    <div class="date-head" style="margin-top:0">Seu município</div>
+    <div class="opt-row" id="cfg-munis"></div>
+    <div class="date-head" style="margin-top:14px">Seu distrito</div>
+    <div class="opt-row" id="cfg-districts"></div>
+    <div id="cfg-parity-wrap" hidden>
+      <div class="date-head" style="margin-top:14px">A coleta quinzenal sai em:</div>
+      <div class="opt-row" id="cfg-parity"></div>
     </div>
-  </header>
+    <div class="date-head" style="margin-top:14px">Lembrete</div>
+    <div class="opt-row" id="cfg-notif"></div>
+    <footer class="note">
+      Dados: <a href="https://www.city.ebina.kanagawa.jp/guide/kurashi/wakekata/1012417.html" target="_blank" rel="noopener">city.ebina.kanagawa.jp</a> ·
+      <a href="https://www.town.toei.aichi.jp/1371.htm" target="_blank" rel="noopener">town.toei.aichi.jp</a>
+      (calendários oficiais, 23/12/2026)
+    </footer>
+  </section>
+</div>
 
-  <main id="main">
-    <!-- Tela 1: seleção de província -->
-    <section id="telaProvincia" class="tela">
-      <h1>Quando é o dia da coleta?</h1>
-      <p class="lead">Escolha a província e depois o seu município e bairro para ver o calendário exato de coleta de lixo.</p>
-      <div class="grade-cards" id="gradeProvincias"></div>
-    </section>
+<nav class="tabs">
+  <button data-v="semana" class="on"><span class="e">🗓️</span>Home</button>
+  <button data-v="separar"><span class="e">🧺</span>Separar</button>
+  <button data-v="config"><span class="e">⚙️</span>Config</button>
+</nav>
 
-    <!-- Tela 2: seleção de município -->
-    <section id="telaMunicipio" class="tela" hidden>
-      <h1 id="tituloMunicipio">Municípios</h1>
-      <p class="lead">Selecione o seu município.</p>
-      <input id="buscaMunicipio" class="busca" type="search" placeholder="Buscar município (ex.: Nagoya, Komaki, Toyota…)" autocomplete="off">
-      <div class="lista-municipios" id="listaMunicipios"></div>
-    </section>
+<div id="onboard" hidden>
+  <div class="card">
+    <h2>Bem-vindo ao Gomibi! 👋</h2>
+    <div class="hint" id="ob-step"></div>
+    <div class="hint" id="ob-notice" hidden></div>
+    <div class="opt-row" id="ob-body"></div>
+  </div>
+</div>
 
-    <!-- Tela 3: seleção de bairro -->
-    <section id="telaBairro" class="tela" hidden>
-      <h1 id="tituloBairro">Bairros</h1>
-      <p class="lead">Selecione o seu bairro / região. Cada bairro pode ter um cronograma diferente.</p>
-      <input id="buscaBairro" class="busca" type="search" placeholder="Buscar bairro…" autocomplete="off">
-      <div class="lista-bairros" id="listaBairros"></div>
-      <div id="semBairros" class="aviso" hidden></div>
-    </section>
-
-    <!-- Tela 4: calendário -->
-    <section id="telaCalendario" class="tela" hidden>
-      <div class="cal-header">
-        <div class="cal-info">
-          <div id="calLocal" class="cal-local"></div>
-          <div id="calTitulo" class="cal-titulo"></div>
-        </div>
-        <div class="cal-nav">
-          <button id="btnMesAnterior" class="btn-nav" aria-label="Mês anterior">‹</button>
-          <button id="btnHoje" class="btn-nav btn-hoje">Hoje</button>
-          <button id="btnMesProximo" class="btn-nav" aria-label="Próximo mês">›</button>
-        </div>
-      </div>
-      <p id="calNota" class="aviso" hidden></p>
-      <div class="cal-grade" id="calGrade"></div>
-      <p class="cal-legenda" id="calLegenda"></p>
-    </section>
-
-    <!-- Modal: detalhe do dia -->
-    <div id="modalDia" class="modal" hidden>
-      <div class="modal-card">
-        <button class="modal-fechar" data-fechar="modalDia" aria-label="Fechar">×</button>
-        <h2 id="modalDiaTitulo"></h2>
-        <p id="modalDiaSub" class="modal-sub"></p>
-        <div id="modalDiaLista" class="modal-lista"></div>
-      </div>
+<div id="cfg-modal" hidden>
+  <div class="card" id="cfg-modal-card">
+    <h2>Configurações</h2>
+    <div class="hint" id="cfg-modal-region"></div>
+    <div class="opt-row">
+      <button id="cfg-modal-change" class="btn">Alterar região</button>
+      <button id="cfg-modal-clear" class="btn ghost">Limpar seleção</button>
+      <button id="cfg-modal-close" class="btn ghost">Fechar</button>
     </div>
+  </div>
+</div>
 
-    <!-- Modal: detalhe da categoria -->
-    <div id="modalCategoria" class="modal" hidden>
-      <div class="modal-card">
-        <button class="modal-fechar" data-fechar="modalCategoria" aria-label="Fechar">×</button>
-        <div id="modalCatHeader" class="modal-cat-header"></div>
-        <h3 class="secao-titulo">✅ O que PODE</h3>
-        <ul id="modalCatPode" class="lista-check"></ul>
-        <h3 class="secao-titulo">🚫 O que NÃO PODE</h3>
-        <ul id="modalCatNaoPode" class="lista-x"></ul>
-        <p id="modalCatObs" class="modal-obs"></p>
-      </div>
-    </div>
-  </main>
+<script>
+"use strict";
+// ---------- dados (fontes oficiais: city.ebina.kanagawa.jp e town.toei.aichi.jp, extraídos em 23/12/2026) ----------
+const PREFECTURES = [
+  {id:"kanagawa", name:"Kanagawa", ja:"神奈川県"},
+  {id:"aichi", name:"Aichi", ja:"愛知県"}
+];
+// quinzenais com semana oficial fixa (Ebina): 2ª/4ª/5ª e 1ª/3ª/5ª
+const BW_TUE_E = {days:["tue"],bw:1,parity:"even",fifth:true};
+const BW_MON_O = {days:["mon"],bw:1,parity:"odd",fifth:true};
+const MUNIS = {
+  ebina: {
+    id:"ebina", name:"Ebina", ja:"海老名市", pref:"kanagawa",
+    source:"https://www.city.ebina.kanagawa.jp/guide/kurashi/wakekata/1012417.html",
+    types:{
+      burnable:        {icon:"🔥", color:"#ea580c", pt:"Queimável",              ja:"燃やせるごみ", hint:"Saco laranja designado. Coleta em casa (戸別収集) desde set/2019. Escorra a umidade; óleo de cozinha: absorva em papel ou solidifique."},
+      non_burnable:    {icon:"🪨", color:"#475569", pt:"Não queimável",          ja:"燃やせないごみ", hint:"Saco azul-claro designado. Um tipo de item por saco; sprays: use até o fim e remova tampa, sem furar."},
+      cans_bottles:    {icon:"🥫", color:"#16a34a", pt:"Latas · Garrafas",       ja:"缶・びん", hint:"Lave e seque. Amasse latas de alumínio; garrafas de vidro: remova tampas e rótulos."},
+      household_metal: {icon:"🔧", color:"#9333ea", pt:"Metais domésticos",      ja:"家庭用金物類", hint:"Panelas, ferramentas e metais pequenos. Limpe antes de sair."},
+      other_plastic:   {icon:"🧴", color:"#2563eb", pt:"Outros plásticos",       ja:"その他プラスチック", hint:"Plásticos diversos fora de embalagem. Lave quando possível."},
+      container_plastic:{icon:"📦", color:"#0d9488", pt:"Plástico de embalagens", ja:"容器包装プラスチック", hint:"Copos, trays, filmes (wrap) e etiquetas de produtos. Lave e seque."},
+      pet_bottle:      {icon:"🍶", color:"#0891b2", pt:"PET",                    ja:"ペットボトル", hint:"Remova tampa e rótulo, lave, seque e não amasse."},
+      paper:           {icon:"📰", color:"#ca8a04", pt:"Papel",                  ja:"紙", hint:"Amarre com barbante. Papel sujo/manchado = queimável. Papelão: desassemblar e amassar."},
+      cloth:           {icon:"👕", color:"#db2777", pt:"Roupas · Tecidos",       ja:"布", hint:"Limpos e secos. Amarre em bundle ou use saco transparente."},
+      oil:             {icon:"🛢️", color:"#7c2d12", pt:"Óleo usado",             ja:"使用済み食用油", hint:"Absorva com papel ou use solidificante; nunca despeje na pia."},
+      lamp_battery:    {icon:"💡", color:"#f59e0b", pt:"Lâmpadas · Pilhas",      ja:"蛍光管・電球・乾電池", hint:"Isole os terminais das pilhas recarregáveis. Fluorescentes: cuidado (mercúrio)."},
+      small_appliance: {icon:"🔌", color:"#64748b", pt:"Eletro pequenos",        ja:"小型電気製品", hint:"Celular, câmera, secador e similares. Itens grandes = coleta com reserva."}
+    },
+    extra:[
+      {id:"fallen_leaves_weeds", icon:"🍂", pt:"Folhas · Ervas (sazonal)", ja:"落ち葉・雑草",
+       tips:"Sazonal (primavera/outono), no ponto de coleta. Higashi-Kashiwaya: terça 1ª e 3ª. Sugikubo: segunda 2ª e 4ª."},
+      {id:"pruned_branches", icon:"🪵", pt:"Galhos podados (amarrados)", ja:"剪定枝（束ねて）",
+       tips:"Coleta porta a porta com RESERVA: solicite ao town hall (046-235-4912 / 046-235-4923 ou LINE oficial). Amarre em bundles; reserve com 1 mês de antecedência até 3 dias antes."},
+      {id:"bulky", icon:"🛋️", pt:"Lixo volumoso", ja:"粗大ごみ",
+       tips:"Coleta com reserva (town hall 046-231-2111, telefone/LINE). Há taxa por item; também existe descarte próprio conforme a lista oficial."}
+    ],
+    districts:[
+      {id:"higashi-kashiwaya", name:"Higashi-Kashiwaya · Kashiwaya · Mochi", ja:"東柏ケ谷・柏ケ谷・望地", sch:{
+        burnable:["mon","thu"],
+        non_burnable:BW_TUE_E, cans_bottles:BW_TUE_E, household_metal:BW_TUE_E, other_plastic:BW_TUE_E,
+        lamp_battery:BW_TUE_E, small_appliance:BW_TUE_E,
+        pet_bottle:["wed"], paper:["fri"], cloth:["fri"], container_plastic:["sat"], oil:["sat"]}},
+      {id:"kokubun-minami", name:"Kokubun-Minami · Katsurase · Ōya · Hamadamachi", ja:"国分南・勝瀬・大谷・浜田町", sch:{
+        burnable:["mon","thu"],
+        non_burnable:["fri"], cans_bottles:["fri"], household_metal:["fri"], other_plastic:["fri"],
+        lamp_battery:["fri"], small_appliance:["fri"],
+        pet_bottle:["sat"], paper:["tue"], cloth:["tue"], container_plastic:["wed"], oil:["wed"]}},
+      {id:"kami-imaizumi", name:"Kami-Imaizumi · Kokubun-Kita", ja:"上今泉・国分北", sch:{
+        burnable:["tue","fri"],
+        non_burnable:["wed"], cans_bottles:["wed"], household_metal:["wed"], other_plastic:["wed"],
+        lamp_battery:["wed"], small_appliance:["wed"],
+        pet_bottle:["mon"], paper:["sat"], cloth:["sat"], container_plastic:["thu"], oil:["thu"]}},
+      {id:"shimo-imaizumi", name:"Shimo-Imaizumi · Kami-Gō · Ōgi-machi · Izumi · Megumi · Chūō · Kokubunji-dai", ja:"下今泉・上郷・扇町・泉・めぐみ町・中央・国分寺台", sch:{
+        burnable:["tue","fri"],
+        non_burnable:["sat"], cans_bottles:["sat"], household_metal:["sat"], other_plastic:["sat"],
+        lamp_battery:["sat"], small_appliance:["sat"],
+        pet_bottle:["thu"], paper:["wed"], cloth:["wed"], container_plastic:["mon"], oil:["mon"]}},
+      {id:"kawaraguchi", name:"Kawaraguchi · Satsuki-machi · Naka-Shinda · Imazumi", ja:"河原口・さつき町・中新田・今里", sch:{
+        burnable:["wed","sat"],
+        non_burnable:["thu"], cans_bottles:["thu"], household_metal:["thu"], other_plastic:["thu"],
+        lamp_battery:["thu"], small_appliance:["thu"],
+        pet_bottle:["tue"], paper:["mon"], cloth:["mon"], container_plastic:["fri"], oil:["fri"]}},
+      {id:"sugikubo", name:"Sugikubo · Shayā · Nakano · Monzawabashi · Kamikawauchi · Nakakawauchi · Hongo", ja:"杉久保・社家・中野・門沢橋・上河内・中河内・本郷", sch:{
+        burnable:["wed","sat"],
+        non_burnable:BW_MON_O, cans_bottles:BW_MON_O, household_metal:BW_MON_O, other_plastic:BW_MON_O,
+        lamp_battery:BW_MON_O, small_appliance:BW_MON_O,
+        pet_bottle:["fri"], paper:["thu"], cloth:["thu"], container_plastic:["tue"], oil:["tue"]}}
+    ]
+  },
+  toei: {
+    id:"toei", name:"Toei-cho", ja:"東栄町", pref:"aichi",
+    source:"https://www.town.toei.aichi.jp/1371.htm",
+    types:{
+      burnable:    {icon:"🔥", color:"#ea580c", pt:"Queimável",     ja:"可燃ごみ", hint:"Saco designado correto; escorra bem a umidade. Óleo de cozinha: absorva em papel ou use solidificante."},
+      non_burnable:{icon:"🪨", color:"#475569", pt:"Não queimável", ja:"不燃ごみ", hint:"Um tipo de item por saco; garrafas separadas por cor. Sprays: use até o fim, remova tampa/bocal, sem furar."},
+      plastic:     {icon:"🧴", color:"#2563eb", pt:"Plástico",      ja:"プラスチック", hint:"Lave e seque. Inclui trempe colorida/com estampa, CD e filme. Use o saco de plástico designado."},
+      pet_bottle:  {icon:"🍶", color:"#0891b2", pt:"PET",           ja:"ペットボトル", hint:"Remova tampa e rótulo, lave, seque e não amasse."},
+      white_tray:  {icon:"🍱", color:"#7c3aed", pt:"Tray branco",   ja:"白色トレイ", hint:"Só brancos (sem estampa). Coloridos/com estampa = plástico."},
+      battery:     {icon:"🔋", color:"#ca8a04", pt:"Pilhas",        ja:"乾電池", hint:"Desde out/2025: isole os terminais das baterias recarregáveis antes de sair."}
+    },
+    extra:[
+      {id:"recyclables_dropoff", icon:"📦", pt:"Recicláveis (descarte próprio)", ja:"その他資源物",
+       tips:"Cardboard, jornais, revistas, cartelas de leite e tecidos não vão para o ponto de coleta. Leve ao stockyard da prefeitura (24h, portão 8:30–17:00) ou ao Nakata Clean Center."},
+      {id:"small_appliance", icon:"💻", pt:"Pequenos eletrodomésticos / PC", ja:"小型家電・パソコン",
+       tips:"Celular, câmera, secador, PC: se cabe no saco designado, vai ao ponto de coleta; senão, ao Nakata Clean Center."},
+      {id:"bulky", icon:"🛋️", pt:"Lixo volumoso", ja:"粗大ごみ",
+       tips:"Sem coleta no ponto. Queimável: leve ao Nakata Clean Center (remova metais; ¥50 por 10kg). Não queimável: coleta do town hall — ligue antes (0536-76-0504)."},
+      {id:"union_unprocessable", icon:"⚠️", pt:"Itens que o consórcio não processa", ja:"組合で処理できない物",
+       tips:"Eletrônicos grandes (ar/TV/frig/freezer/lavadora), extintores, cilindros de gás, pianos, bateria de carro, pneus: leve à loja de venda ou a profissional especializado."}
+    ],
+    districts:[
+      {id:"sakaira", name:"Sakaira", ja:"桜平地区", sch:{
+        burnable:["tue","fri"],
+        non_burnable:{days:["tue"],bw:1}, plastic:{days:["tue"],bw:1},
+        pet_bottle:{nth:2,day:"tue"}, white_tray:{nth:2,day:"tue"}, battery:{nth:2,day:"tue"}}},
+      {id:"hongo", name:"Hongo", ja:"本郷地区", sch:{
+        burnable:["tue","fri"],
+        non_burnable:{days:["tue","fri"],bw:1}, plastic:{days:["tue","fri"],bw:1},
+        pet_bottle:{nth:2,day:"tue"}, white_tray:{nth:2,day:"tue"}, battery:{nth:2,day:"tue"}}},
+      {id:"shimokawa", name:"Shimokawa", ja:"下川地区", sch:{
+        burnable:["tue","fri"],
+        non_burnable:{days:["fri"],bw:1}, plastic:{days:["fri"],bw:1},
+        pet_bottle:{nth:2,day:"tue"}, white_tray:{nth:2,day:"tue"}, battery:{nth:2,day:"tue"}}},
+      {id:"enchi", name:"Enchi", ja:"園地地区", sch:{
+        burnable:["fri"],
+        non_burnable:{days:["fri"],bw:1}, plastic:{days:["fri"],bw:1},
+        pet_bottle:{nth:2,day:"tue"}, white_tray:{nth:2,day:"tue"}, battery:{nth:2,day:"tue"}}},
+      {id:"sanrin", name:"Sanrin", ja:"三輪地区", sch:{
+        burnable:["tue","fri"],
+        non_burnable:{days:["tue","fri"],bw:1}, plastic:{days:["tue","fri"],bw:1},
+        pet_bottle:{nth:2,day:"tue"}, white_tray:{nth:2,day:"tue"}, battery:{nth:2,day:"tue"}}},
+      {id:"furusawa", name:"Furusawa", ja:"振草地区", sch:{
+        burnable:["tue","fri"],
+        non_burnable:{days:["tue"],bw:1}, plastic:{days:["tue"],bw:1},
+        pet_bottle:{nth:2,day:"tue"}, white_tray:{nth:2,day:"tue"}, battery:{nth:2,day:"tue"}}}
+    ]
+  }
+};
 
-  <footer class="rodape">
-    <p>⚠️ Os dados são baseados em fontes oficiais e podem sofrer alterações. Consulte sempre o site do seu município.</p>
-    <p>Este é um site estático: os dados são editáveis no arquivo <code>data.js</code> do repositório. · <span id="rodapeVersao"></span></p>
-  </footer>
+// ---------- estado + persistência local (localStorage; sem backend/cookies/sessão/URL) ----------
+const STORAGE_KEY = "gomibi.selection"; // fonte de verdade da região: {prefecture, municipality, region} (só strings)
+const LEGACY_KEY  = "gomibi.v2";        // guarda paridade/lembrete e migra para a seleção quando válida
+// modo privado / storage bloqueado: todo acesso em try/catch — o app segue funcionando sem persistir
+function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+function lsSet(k, v){ try { localStorage.setItem(k, v); return true; } catch(e){ return false; } }
+function lsDel(k){ try { localStorage.removeItem(k); } catch(e){} }
+let settings = null;
+try { settings = JSON.parse(lsGet(LEGACY_KEY)); } catch(e){}
 
-  <script src="data.js?v=8"></script>
-  <script src="app.js?v=8"></script>
+// seleção válida? os ids de estado/município/distrito ainda existem nos dados?
+function isSelectionValid(sel){
+  if (!sel || typeof sel !== "object") return false;
+  const p = PREFECTURES.find(x => x.id === sel.prefecture);
+  if (!p) return false;
+  const m = MUNIS[sel.municipality];
+  if (!m || m.pref !== p.id) return false;
+  return !!m.districts.find(d => d.id === sel.region);
+}
+function loadSelection(){
+  const raw = lsGet(STORAGE_KEY);
+  if (!raw) return null;
+  let sel; try { sel = JSON.parse(raw); } catch(e){ return null; } // JSON corrompido
+  if (!isSelectionValid(sel)) return null;                          // região removida dos dados
+  return {prefecture:String(sel.prefecture), municipality:String(sel.municipality), region:String(sel.region)};
+}
+function saveSelection(sel){
+  return lsSet(STORAGE_KEY, JSON.stringify({prefecture:sel.prefecture, municipality:sel.municipality, region:sel.region}));
+}
+function clearSelection(){
+  lsDel(STORAGE_KEY);
+  if (settings){ settings.muni = null; settings.district = null; save(); } // v2 também perde a região, senão voltaria na recarga
+}
+
+const DOW = ["sun","mon","tue","wed","thu","fri","sat"];
+const DOW_PT = ["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
+const MON_PT = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+
+function occurrenceIndex(d){ return Math.ceil(d.getDate()/7); } // 1..5
+function matchesParity(occ, parity){ return parity === "odd" ? (occ % 2 === 1) : (occ % 2 === 0); }
+
+function curMuni(){ return settings && settings.muni ? MUNIS[settings.muni] : null; }
+// precisa perguntar a semana quinzenal? (Toei: o PDF oficial não diz; Ebina: o calendário oficial diz)
+function needsParity(m){ return m.districts.some(d => Object.values(d.sch).some(s => s && s.bw && !s.parity)); }
+
+function typesFor(date){
+  const m = curMuni(); if (!m || !settings.district) return [];
+  const dist = m.districts.find(d => d.id === settings.district); if (!dist) return [];
+  const dow = DOW[date.getDay()];
+  const occ = occurrenceIndex(date);
+  const out = [];
+  for (const [id, s] of Object.entries(dist.sch)){
+    if (Array.isArray(s)){ if (s.includes(dow)) out.push(id); }
+    else if (s.nth !== undefined){ if (s.day === dow && occ === s.nth) out.push(id); }
+    else {
+      const par = s.parity || settings.parity; // semana oficial do distrito vence a escolha do usuário
+      const ok = (!s.bw || matchesParity(occ, par)) || (s.fifth && occ === 5); // 5ª ocorrência sempre entra (Ebina)
+      if (s.days.includes(dow) && ok) out.push(id);
+    }
+  }
+  return out;
+}
+
+function chipHTML(id){
+  const t = curMuni().types[id];
+  return `<div class="chip"><div class="ic" style="background:${t.color}">${t.icon}</div>
+    <div><div class="nm">${t.pt}</div><div class="ja">${t.ja}</div></div></div>`;
+}
+
+// ---------- Semana (view principal "Home": grade da semana + lista do dia selecionado) ----------
+let weekSel = -1;
+let notifiedOn = "";
+function renderWeek(){
+  if (!settings || !settings.district || !curMuni()) return;
+  const now = new Date(); now.setHours(12,0,0,0);
+  const monday = new Date(now); monday.setDate(now.getDate() - ((now.getDay()+6)%7));
+  const todayIdx = (now.getDay()+6)%7;
+  if (weekSel < 0) weekSel = todayIdx; // na abertura, o dia de hoje já vem selecionado
+  const grid = document.getElementById("week-grid");
+  const range = document.getElementById("week-range");
+  grid.innerHTML = ""; range.innerHTML = "";
+  const cells = [];
+  for (let i = 0; i < 7; i++){
+    const d = new Date(monday); d.setDate(monday.getDate() + i);
+    const isToday = d.toDateString() === now.toDateString();
+    const ts = typesFor(d);
+    const ic = ts.map(id => curMuni().types[id].icon).join(" ");
+    const cell = document.createElement("div");
+    cell.className = "day" + (isToday ? " today" : "") + (i === weekSel ? " sel" : "");
+    cell.innerHTML = `<div class="d">${DOW_PT[(i+1)%7]}</div><div class="n">${d.getDate()}</div><div class="ics">${ic || "—"}</div>`;
+    cell.onclick = () => { weekSel = i; renderWeek(); renderWeekDetail(d, ts); };
+    grid.appendChild(cell); cells.push({d, ts});
+  }
+  const a = cells[0].d, b = cells[6].d;
+  range.innerHTML = `${a.getDate()}–${b.getDate()} ${MON_PT[b.getMonth()]}`;
+  // lembrete do navegador: 1 por dia de coleta, por abertura do app (sem banner na tela)
+  const todayTs = cells[todayIdx].ts;
+  if (todayTs.length && settings.notify && "Notification" in window && Notification.permission === "granted" && notifiedOn !== now.toDateString()){
+    notifiedOn = now.toDateString();
+    try { new Notification("Gomibi ゴミ日", {body:`Hoje: ${todayTs.map(id=>curMuni().types[id].pt).join(", ")}`}); } catch(e){}
+  }
+  renderWeekDetail(cells[weekSel].d, cells[weekSel].ts);
+}
+function renderWeekDetail(d, ts){
+  const el = document.getElementById("week-detail");
+  const dowIdx = d.getDay();
+  el.innerHTML = ts.length
+    ? `<div class="date-head">${DOW_PT[dowIdx]}, ${d.getDate()} de ${MON_PT[d.getMonth()]} ${ts.map(id=>curMuni().types[id].icon).join(" ")}</div>` + ts.map(chipHTML).join("")
+    : `<div class="empty">${DOW_PT[dowIdx]}, ${d.getDate()}: sem coleta</div>`;
+}
+
+// ---------- Separar (opcional, por município) ----------
+function renderSeparar(){
+  const m = curMuni(); if (!m) return;
+  const el = document.getElementById("sep-list");
+  const html = [];
+  for (const [id, t] of Object.entries(m.types)){
+    html.push(`<details class="acc"><summary><span>${t.icon}</span> ${t.pt} <small style="color:var(--muted)">${t.ja}</small></summary>
+      <p>${t.hint}</p></details>`);
+  }
+  for (const x of m.extra){
+    html.push(`<details class="acc"><summary><span>${x.icon}</span> ${x.pt} <small style="color:var(--muted)">${x.ja}</small></summary><p>${x.tips}</p></details>`);
+  }
+  el.innerHTML = html.join("");
+}
+
+// ---------- Config ----------
+function renderConfig(){
+  const m = curMuni();
+  const mEl = document.getElementById("cfg-munis");
+  mEl.innerHTML = "";
+  for (const p of PREFECTURES){
+    for (const mm of Object.values(MUNIS)){
+      if (mm.pref !== p.id) continue;
+      const b = document.createElement("button");
+      b.className = "btn ghost" + (m && m.id === mm.id ? " sel" : "");
+      b.textContent = `${p.name} · ${mm.name} ${mm.ja}`;
+      b.onclick = () => switchMuni(p.id, mm.id);
+      mEl.appendChild(b);
+    }
+  }
+  const dEl = document.getElementById("cfg-districts");
+  dEl.innerHTML = "";
+  if (m) for (const d of m.districts){
+    const b = document.createElement("button");
+    b.className = "btn ghost" + (settings.district === d.id ? " sel" : "");
+    b.textContent = `${d.name} ${d.ja}`;
+    b.onclick = () => { settings.district = d.id; save(); saveSelection({prefecture:settings.pref, municipality:settings.muni, region:settings.district}); renderConfig(); renderWeek(); };
+    dEl.appendChild(b);
+  }
+  const pWrap = document.getElementById("cfg-parity-wrap");
+  pWrap.hidden = !m || !settings.district || !needsParity(m);
+  const pEl = document.getElementById("cfg-parity");
+  pEl.innerHTML = "";
+  const opts = [["odd","1ª e 3ª semanas"],["even","2ª e 4ª semanas"]];
+  for (const [v, label] of opts){
+    const b = document.createElement("button");
+    b.className = "btn ghost" + (settings.parity === v ? " sel" : "");
+    b.textContent = label;
+    b.onclick = () => { settings.parity = v; save(); renderConfig(); renderWeek(); };
+    pEl.appendChild(b);
+  }
+  const nEl = document.getElementById("cfg-notif");
+  nEl.innerHTML = "";
+  const supported = "Notification" in window;
+  const b = document.createElement("button");
+  b.className = "btn";
+  b.textContent = supported ? (Notification.permission === "granted" ? "✅ Lembrete ativo" : "Ativar lembrete") : "Navegador sem suporte";
+  b.disabled = !supported || Notification.permission === "granted" || Notification.permission === "denied";
+  b.onclick = async () => {
+    const p = await Notification.requestPermission();
+    settings.notify = p === "granted"; save(); renderConfig();
+    nEl.querySelectorAll("button").forEach(x => x.remove()); renderNotifBtn();
+  };
+  nEl.appendChild(b);
+  let hint = document.getElementById("cfg-notif-hint");
+  if (!hint){ // cria uma vez; reaproveita nas re-renderizações (evita acúmulo de hints)
+    hint = document.createElement("div");
+    hint.id = "cfg-notif-hint";
+    hint.className = "hint";
+    hint.style.cssText = "color:var(--muted);font-size:.8rem;margin-top:6px";
+    nEl.parentElement.appendChild(hint);
+  }
+  hint.textContent = "O lembrete aparece quando o app está aberto em um dia de coleta (app estático, sem servidor).";
+}
+function renderNotifBtn(){ renderConfig(); }
+
+function save(){ lsSet(LEGACY_KEY, JSON.stringify(settings)); }
+
+// troca de município (Config): mantém lembrete, limpa a seleção antiga e pede distrito (+ paridade se Toei)
+function switchMuni(prefId, muniId){
+  if (settings.muni === muniId) return;
+  const notify = settings.notify;
+  clearSelection(); // a região antiga sai de verdade; a nova só é salva no Confirmar do onboarding
+  settings = {pref:prefId, muni:muniId, district:null, parity:null, notify};
+  save();
+  draft = {pref:prefId, muni:muniId};
+  document.getElementById("onboard").hidden = false;
+  obStepDistrict();
+  renderConfig();
+}
+
+// ---------- tabs (Semana = view principal) ----------
+const views = {semana:"v-semana", separar:"v-separar", config:"v-config"};
+let current = "semana";
+function show(v){
+  current = v;
+  for (const k in views) document.getElementById(views[k]).classList.toggle("active", k === v);
+  document.querySelectorAll("nav.tabs button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+  if (v === "semana") renderWeek();
+}
+document.querySelectorAll("nav.tabs button").forEach(b => b.onclick = () => show(b.dataset.v));
+
+// ---------- onboarding (Estado → Município → Distrito → paridade só se Toei → Confirmar) ----------
+let draft = {};
+let obNotice = ""; // aviso discreto quando a seleção anterior era inválida (limpo após concluir)
+function obStepPref(){
+  const ob = document.getElementById("onboard");
+  const step = document.getElementById("ob-step");
+  const body = document.getElementById("ob-body");
+  const notice = document.getElementById("ob-notice");
+  draft = {}; // fluxo recomeça do estado
+  ob.hidden = false;
+  notice.hidden = !obNotice;
+  notice.textContent = obNotice;
+  step.textContent = "Passo 1 — Qual estado você mora?";
+  body.innerHTML = "";
+  for (const p of PREFECTURES){
+    const b = document.createElement("button");
+    b.className = "btn";
+    b.textContent = `${p.name} ${p.ja}`;
+    b.onclick = () => { draft.pref = p.id; obStepMuni(); };
+    body.appendChild(b);
+  }
+}
+function obStepMuni(){
+  const step = document.getElementById("ob-step");
+  const body = document.getElementById("ob-body");
+  const list = Object.values(MUNIS).filter(m => m.pref === draft.pref);
+  step.textContent = "Passo 2 — Qual município?";
+  body.innerHTML = "";
+  for (const m of list){
+    const b = document.createElement("button");
+    b.className = "btn";
+    b.textContent = `${m.name} ${m.ja}`;
+    b.onclick = () => { draft.muni = m.id; obStepDistrict(); };
+    body.appendChild(b);
+  }
+}
+function obStepDistrict(){
+  const step = document.getElementById("ob-step");
+  const body = document.getElementById("ob-body");
+  const m = MUNIS[draft.muni];
+  step.textContent = "Passo 3 — Qual distrito você vive?";
+  body.innerHTML = "";
+  for (const d of m.districts){
+    const b = document.createElement("button");
+    b.className = "btn";
+    b.textContent = `${d.name} ${d.ja}`;
+    b.onclick = () => { draft.district = d.id; obAfterDistrict(); };
+    body.appendChild(b);
+  }
+}
+function obAfterDistrict(){
+  const m = MUNIS[draft.muni];
+  const step = document.getElementById("ob-step");
+  const body = document.getElementById("ob-body");
+  if (needsParity(m)){
+    // Toei: o PDF oficial não diz a semana → pergunta (Ebina: o calendário oficial diz, não pergunta)
+    step.textContent = "Passo 4 — A coleta quinzenal sai em qual semana?";
+    body.innerHTML = "";
+    for (const [v, label] of [["odd","1ª e 3ª semanas"],["even","2ª e 4ª semanas"]]){
+      const b = document.createElement("button");
+      b.className = "btn";
+      b.textContent = label;
+      b.onclick = () => { draft.parity = v; obConfirmBtn(); };
+      body.appendChild(b);
+    }
+  } else {
+    draft.parity = null;
+    obConfirmBtn();
+  }
+}
+function obConfirmBtn(){ // nada é salvo antes da confirmação final
+  const step = document.getElementById("ob-step");
+  const body = document.getElementById("ob-body");
+  step.textContent = "Confirmar e salvar sua região?";
+  body.innerHTML = "";
+  const b = document.createElement("button");
+  b.className = "btn";
+  b.textContent = "Confirmar";
+  b.onclick = obDone;
+  body.appendChild(b);
+}
+function obDone(){
+  const keepNotify = settings ? !!settings.notify : false; // trocar município não apaga o lembrete
+  settings = {pref:draft.pref, muni:draft.muni, district:draft.district, parity:draft.parity || "odd", notify:keepNotify};
+  save();
+  saveSelection({prefecture:settings.pref, municipality:settings.muni, region:settings.district});
+  obNotice = "";
+  const m = MUNIS[settings.muni];
+  const d = m.districts.find(x => x.id === settings.district);
+  document.getElementById("muni-name").textContent = `${m.name} ${m.ja} · ${d.name}`;
+  document.getElementById("onboard").hidden = true;
+  renderSeparar(); renderWeek(); renderConfig();
+  show("semana");
+}
+function onboard(){ obStepPref(); }
+
+// ---------- ⚙️ modal de configurações (telas internas; na seleção o overlay cobre o header) ----------
+function openCfgModal(){
+  const m = curMuni(); if (!m || !settings.district) return;
+  const d = m.districts.find(x => x.id === settings.district);
+  const p = PREFECTURES.find(x => x.id === settings.pref);
+  document.getElementById("cfg-modal-region").textContent = `${p.name} › ${m.name} › ${d.name}`;
+  document.getElementById("cfg-modal").hidden = false;
+}
+function closeModal(){ document.getElementById("cfg-modal").hidden = true; }
+function cfgKeyHandler(e){ // Esc fecha o modal
+  if (e && e.key === "Escape" && !document.getElementById("cfg-modal").hidden) closeModal();
+}
+function cfgReopenSelection(){ // "Alterar região" / "Limpar seleção" voltam ao fluxo estado→município→distrito
+  closeModal();
+  document.getElementById("onboard").hidden = false;
+  obStepPref();
+}
+
+// ---------- bootstrap: gomibi.selection é a fonte de verdade; gomibi.v2 migra/acompanha ----------
+function bootstrap(){
+  const raw = lsGet(STORAGE_KEY);
+  const sel = loadSelection();
+  if (sel){ // válida → abre o calendário direto, sem tela de seleção
+    const legacy = settings && settings.muni === sel.municipality ? settings : null;
+    settings = {pref:sel.prefecture, muni:sel.municipality, district:sel.region,
+                parity:legacy && legacy.parity ? legacy.parity : "odd",
+                notify:!!(legacy && legacy.notify)};
+    save(); // mantém o v2 consistente com a seleção
+    return true;
+  }
+  if (raw){ // existia mas era inválida ou corrompida → limpa e mostra a seleção com aviso
+    clearSelection();
+    obNotice = "Sua região anterior não está mais disponível. Selecione novamente.";
+    return false;
+  }
+  // sem chave nova: migra settings legados (v2) se ainda válidos
+  if (settings && PREFECTURES.some(p => p.id === settings.pref) && MUNIS[settings.muni]
+      && MUNIS[settings.muni].pref === settings.pref
+      && MUNIS[settings.muni].districts.some(d => d.id === settings.district)){
+    saveSelection({prefecture:settings.pref, municipality:settings.muni, region:settings.district});
+    return true;
+  }
+  return false;
+}
+
+// ---------- init ----------
+const restored = bootstrap();
+const m0 = curMuni();
+document.getElementById("muni-name").textContent = m0 && settings.district
+  ? `${m0.name} ${m0.ja} · ${(m0.districts.find(x => x.id === settings.district) || {}).name || ""}`
+  : "Gomibi — dias de coleta por região do Japão";
+renderSeparar();
+if (!restored || !settings || !settings.district || !m0){ onboard(); }
+else { renderWeek(); renderConfig(); }
+show("semana");
+// ⚙️ + modal: clique fora e Esc fecham; storage indisponível não quebra o app
+document.getElementById("cfg-gear").onclick = openCfgModal;
+document.getElementById("cfg-modal-close").onclick = closeModal;
+document.getElementById("cfg-modal-change").onclick = cfgReopenSelection;
+document.getElementById("cfg-modal-clear").onclick = () => { clearSelection(); cfgReopenSelection(); };
+const ov = document.getElementById("cfg-modal");
+ov.onclick = e => { if (e.target === ov) closeModal(); };
+if (typeof document.addEventListener === "function") document.addEventListener("keydown", cfgKeyHandler);
+</script>
 </body>
 </html>
