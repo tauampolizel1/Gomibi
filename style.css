@@ -176,6 +176,10 @@ button.chip-cat { font-size: .9rem; }
 .cfg-detalhes .aviso { margin: 8px 0 0; padding: 10px; font-size: .85rem; }
 .cfg-site { margin: 12px 0 0; font-size: .8rem; color: var(--muted); }
 .cfg-site code { background: #e8f5e9; padding: 2px 6px; border-radius: 6px; }
+/* Instrução de instalação no final das configurações: ícones pequenos em linha */
+.cfg-instrucao { margin-top: 12px; font-size: .8rem; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.cfg-instrucao b { color: var(--texto); font-weight: 600; }
+.cfg-instrucao img { width: 16px; height: 16px; }
 #btnVoltarCalendario { margin: 0 0 12px; }
 
 .rodape { background: #1b4332; color: #d1d5db; padding: 16px; font-size: .8rem; text-align: center; }
