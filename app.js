@@ -14,6 +14,11 @@
     mes: null, // 0-11
   };
 
+  // Seleção em vigor (preenchida ao restaurar ou confirmar uma seleção válida).
+  let selecaoAtiva = null; // { prefecture, municipality, region } — só strings
+  let temSelecao = false;  // há seleção válida persistida no localStorage
+  let selecaoInvalida = false; // havia seleção salva que os dados atuais não reconhecem
+
   const el = (id) => document.getElementById(id);
 
   /* ---------- utilidades de datas ---------- */
@@ -69,6 +74,12 @@
     const voltar = el("btnVoltar");
     voltar.hidden = (id === "telaProvincia");
     voltar.dataset.alvo = id;
+    // Engrenagem (⚙️) só nas telas internas (calendário e seus modais);
+    // na tela de seleção inicial ela fica oculta.
+    el("btnConfig").hidden = (id !== "telaCalendario");
+    // "Voltar ao calendário" na tela de província: só quando há seleção salva
+    // (fluxo "alterar região"), para não prender o usuário na seleção.
+    el("btnVoltarCalendario").hidden = !(id === "telaProvincia" && temSelecao);
   }
 
   el("btnVoltar").addEventListener("click", () => {
@@ -107,7 +118,6 @@
         el("buscaMunicipio").value = "";
         renderMunicipios("");
         mostrarTela("telaMunicipio");
-        salvarSelecao();
       });
       grade.appendChild(card);
     });
@@ -137,7 +147,6 @@
         el("buscaBairro").value = "";
         renderBairros("");
         mostrarTela("telaBairro");
-        salvarSelecao();
       });
       lista.appendChild(item);
     });
@@ -187,7 +196,11 @@
         state.mes = hoje.getMonth();
         renderCalendario();
         mostrarTela("telaCalendario");
-        salvarSelecao();
+        // Confirmação final da seleção (estado → município → bairro): persiste.
+        const sel = { prefecture: state.provincia, municipality: state.municipio, region: state.bairro };
+        saveSelection(sel);
+        selecaoAtiva = sel;
+        temSelecao = true;
       });
       lista.appendChild(item);
     });
@@ -392,60 +405,146 @@
   });
 
   /* ---------- persistência da seleção (localStorage) ---------- */
-  const LS_KEY = "gomibi-selecao";
+  const STORAGE_KEY = "gomibi.selection.v1";
+  const LEGACY_KEY = "gomibi-selecao"; // formato antigo; migrado uma vez na carga
 
-  function salvarSelecao() {
+  // O objeto salvo contém apenas strings serializáveis (sem referências a objetos internos).
+  function temFormulario(s) {
+    return !!s && typeof s === "object" && !Array.isArray(s) &&
+      typeof s.prefecture === "string" &&
+      typeof s.municipality === "string" &&
+      typeof s.region === "string";
+  }
+
+  // Valida contra os dados carregados (data.js): prefecture, municipality e region existem?
+  function isSelectionValid(s) {
+    if (!temFormulario(s)) return false;
+    const regicoes = gomibiData.regicoes || {};
+    const reg = regicoes[s.prefecture];
+    if (!reg || !reg.municipios || !reg.municipios[s.municipality]) return false;
+    const m = reg.municipios[s.municipality];
+    return !!(m.bairros && m.bairros[s.region]);
+  }
+
+  function clearSelection() {
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) { /* localStorage indisponível */ }
+  }
+
+  // Grava a seleção. Silencioso se localStorage indisponível (ex.: modo privado):
+  // o app segue funcionando, só sem persistência.
+  function saveSelection(s) {
     try {
-      localStorage.setItem(LS_KEY, JSON.stringify({
-        provincia: state.provincia,
-        municipio: state.municipio,
-        bairro: state.bairro,
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        prefecture: s.prefecture,
+        municipality: s.municipality,
+        region: s.region,
       }));
     } catch (e) { /* ex.: modo privado — segue sem persistência */ }
   }
 
-  // Restaura a última seleção e volta à tela mais profunda válida dos dados atuais.
-  function restaurarSelecao() {
-    let s = null;
-    try { s = JSON.parse(localStorage.getItem(LS_KEY) || "null"); } catch (e) { return false; }
-    const regicoes = gomibiData.regicoes || {};
-    if (!s || !s.provincia || !regicoes[s.provincia]) return false;
-
-    const reg = regicoes[s.provincia];
-    state.provincia = s.provincia;
-    el("tituloMunicipio").textContent = reg.nome + " — escolha o município";
-    el("buscaMunicipio").value = "";
-    renderMunicipios("");
-
-    const municipios = reg.municipios || {};
-    if (!s.municipio || !municipios[s.municipio]) {
-      mostrarTela("telaMunicipio");
-      return true;
+  // Lê e valida contra os dados; retorna null se ausente, inválido ou corrompido
+  // (nesses casos a chave é limpa). selecaoInvalida fica true quando a estrutura
+  // era válida mas os dados atuais não reconhecem a região → aviso na seleção.
+  function loadSelection() {
+    let bruto = null;
+    try { bruto = localStorage.getItem(STORAGE_KEY); } catch (e) { return null; }
+    if (bruto !== null) {
+      let s = null;
+      try { s = JSON.parse(bruto); } catch (e) { s = null; }
+      if (!temFormulario(s)) { clearSelection(); return null; } // JSON corrompido / campo ausente
+      if (!isSelectionValid(s)) { clearSelection(); selecaoInvalida = true; return null; } // região removida
+      return s;
     }
-    const m = municipios[s.municipio];
-    state.municipio = s.municipio;
-    renderBairros("");
+    // Migração única da chave antiga (gomibi-selecao) para o formato versionado.
+    // O formato antigo tem campos provincia/municipio/bairro (e pode ter sido
+    // salvo parcial); só migra seleções completas com os três campos string.
+    let antigo = null;
+    try { antigo = JSON.parse(localStorage.getItem(LEGACY_KEY) || "null"); } catch (e) { antigo = null; }
+    try { localStorage.removeItem(LEGACY_KEY); } catch (e) { /* segue */ }
+    const temLegacy = !!antigo && typeof antigo === "object" && !Array.isArray(antigo) &&
+      typeof antigo.provincia === "string" &&
+      typeof antigo.municipio === "string" &&
+      typeof antigo.bairro === "string";
+    const s = temLegacy ? {
+      prefecture: antigo.provincia,
+      municipality: antigo.municipio,
+      region: antigo.bairro,
+    } : null;
+    if (s && !isSelectionValid(s)) { selecaoInvalida = true; return null; }
+    if (s) { saveSelection(s); return s; }
+    return null;
+  }
 
-    const bairros = m.bairros || {};
-    if (!s.bairro || !bairros[s.bairro]) {
-      mostrarTela("telaBairro");
-      return true;
-    }
-    state.bairro = s.bairro;
+  /* ---------- configurações (engrenagem ⚙️) ---------- */
+  // Aplica uma seleção válida ao estado e abre o calendário dela.
+  function aplicarSelecao(s) {
+    state.provincia = s.prefecture;
+    state.municipio = s.municipality;
+    state.bairro = s.region;
     const hoje = new Date();
     state.ano = hoje.getFullYear();
     state.mes = hoje.getMonth();
     renderCalendario();
     mostrarTela("telaCalendario");
-    return true;
   }
+
+  // Caminho legível da seleção em romaji (ex.: "Aichi › Tōei › Mino").
+  function textoRegiao(s) {
+    const regicoes = gomibiData.regicoes || {};
+    const reg = regicoes[s.prefecture];
+    const m = reg && reg.municipios ? reg.municipios[s.municipality] : null;
+    const b = m && m.bairros ? m.bairros[s.region] : null;
+    const nomeProv = reg ? reg.nome : s.prefecture;
+    const nomeMun = m ? (m.nome || s.municipality) : s.municipality;
+    const nomeBairro = b ? (b.nome || s.region) : s.region;
+    return nomeProv + " › " + nomeMun + " › " + nomeBairro;
+  }
+
+  el("btnConfig").addEventListener("click", () => {
+    el("cfgRegiao").textContent = selecaoAtiva ? textoRegiao(selecaoAtiva) : "—";
+    el("modalConfig").hidden = false;
+  });
+  el("btnFecharConfig").addEventListener("click", () => { el("modalConfig").hidden = true; });
+
+  // "Alterar região": volta ao fluxo de seleção. A seleção anterior permanece
+  // salva até a nova confirmação (clicar num bairro), então é possível voltar atrás.
+  el("btnAlterarRegiao").addEventListener("click", () => {
+    el("modalConfig").hidden = true;
+    mostrarTela("telaProvincia");
+  });
+
+  // "Limpar seleção": apaga a chave e volta à tela de seleção.
+  el("btnLimparSelecao").addEventListener("click", () => {
+    clearSelection();
+    temSelecao = false;
+    selecaoAtiva = null;
+    el("modalConfig").hidden = true;
+    mostrarTela("telaProvincia");
+  });
+
+  // "Voltar ao calendário" (tela de província, só com seleção salva): descarta
+  // qualquer escolha parcial e restaura o calendário da seleção em vigor.
+  el("btnVoltarCalendario").addEventListener("click", () => {
+    if (selecaoAtiva) aplicarSelecao(selecaoAtiva);
+  });
 
   /* ---------- inicialização ---------- */
   el("rodapeVersao").textContent = gomibiData.info
     ? "dados v" + gomibiData.info.versao + " · atualizado em " + gomibiData.info.atualizadoEm
     : "";
   renderProvincias();
-  if (!restaurarSelecao()) {
+  const s = loadSelection();
+  if (s) {
+    // Segunda visita em diante: direto ao calendário da região salva.
+    selecaoAtiva = s;
+    temSelecao = true;
+    aplicarSelecao(s);
+  } else {
+    if (selecaoInvalida) {
+      // Região salva não existe mais nos dados: aviso discreto (a chave já foi limpa).
+      el("avisoSelecao").textContent = "Sua região anterior não está mais disponível. Selecione novamente.";
+      el("avisoSelecao").hidden = false;
+    }
     mostrarTela("telaProvincia");
   }
 })();

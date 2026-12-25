@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gomibi — Calendário de coleta de lixo (Aichi, Japão)</title>
   <meta name="description" content="Gomibi: calendário de coleta de lixo por município e bairro da província de Aichi, Japão. Site estático, 100% gratuito.">
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
   <header class="topbar">
@@ -16,6 +16,7 @@
         <span class="brand-name">Gomibi</span>
       </div>
       <span class="brand-sub" id="brandSub">Calendário de coleta · Aichi, Japão</span>
+      <button id="btnConfig" class="btn-config" hidden aria-label="Configurações">⚙️</button>
     </div>
   </header>
 
@@ -24,6 +25,8 @@
     <section id="telaProvincia" class="tela">
       <h1>Quando é o dia da coleta?</h1>
       <p class="lead">Escolha a província e depois o seu município e bairro para ver o calendário exato de coleta de lixo.</p>
+      <div id="avisoSelecao" class="aviso" hidden></div>
+      <button id="btnVoltarCalendario" class="btn-suave" hidden type="button">← Voltar ao calendário</button>
       <div class="grade-cards" id="gradeProvincias"></div>
     </section>
 
@@ -84,6 +87,21 @@
         <p id="modalCatObs" class="modal-obs"></p>
       </div>
     </div>
+
+    <!-- Modal: configurações (engrenagem ⚙️) -->
+    <div id="modalConfig" class="modal" hidden>
+      <div class="modal-card">
+        <button class="modal-fechar" data-fechar="modalConfig" aria-label="Fechar">×</button>
+        <h2>⚙️ Configurações</h2>
+        <p class="modal-sub">Região selecionada:</p>
+        <p id="cfgRegiao" class="cfg-regiao"></p>
+        <div class="cfg-acoes">
+          <button id="btnAlterarRegiao" class="btn-primario" type="button">Alterar região</button>
+          <button id="btnLimparSelecao" class="btn-suave" type="button">Limpar seleção</button>
+          <button id="btnFecharConfig" class="btn-suave" type="button">Fechar</button>
+        </div>
+      </div>
+    </div>
   </main>
 
   <footer class="rodape">
@@ -91,7 +109,7 @@
     <p>Este é um site estático: os dados são editáveis no arquivo <code>data.js</code> do repositório. · <span id="rodapeVersao"></span></p>
   </footer>
 
-  <script src="data.js?v=8"></script>
-  <script src="app.js?v=8"></script>
+  <script src="data.js?v=9"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>

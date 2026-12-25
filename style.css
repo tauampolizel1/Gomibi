@@ -126,6 +126,26 @@ button.chip-cat { font-size: .9rem; }
 .lista-x li .para { color: var(--muted); font-size: .8rem; display: block; }
 .modal-obs { background: #f0f9ff; border-left: 3px solid var(--primaria); padding: 10px; border-radius: 8px; font-size: .85rem; }
 
+/* Configurações (engrenagem ⚙️) */
+.btn-config {
+  background: rgba(255,255,255,.18); border: none; color: #fff; padding: 6px 10px;
+  border-radius: 10px; cursor: pointer; font-size: 1.05rem; line-height: 1;
+}
+.btn-config:hover { background: rgba(255,255,255,.3); }
+.btn-suave {
+  background: var(--card); border: 1px solid var(--borda); border-radius: 10px;
+  padding: 10px 14px; cursor: pointer; font-size: .95rem; color: var(--texto);
+}
+.btn-suave:hover { border-color: var(--primaria); }
+.btn-primario {
+  background: var(--primaria); border: none; border-radius: 10px; color: #fff;
+  padding: 10px 14px; cursor: pointer; font-size: .95rem; font-weight: 600;
+}
+.btn-primario:hover { filter: brightness(1.1); }
+.cfg-regiao { font-weight: 700; font-size: 1.05rem; margin: 4px 0 14px; }
+.cfg-acoes { display: flex; gap: 8px; flex-wrap: wrap; }
+#btnVoltarCalendario { margin: 0 0 12px; }
+
 .rodape { background: #111827; color: #d1d5db; padding: 16px; font-size: .8rem; text-align: center; }
 .rodape p { margin: 4px 0; }
 .rodape code { background: #374151; padding: 2px 6px; border-radius: 6px; }

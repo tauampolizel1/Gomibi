@@ -22,6 +22,22 @@ python3 -m http.server 8000
 # acesse http://localhost:8000
 ```
 
+## Persistência da seleção (localStorage)
+
+A região selecionada é salva no navegador (localStorage, chave `gomibi.selection.v1`,
+formato `{"prefecture": "Aichi", "municipality": "Toei", "region": "御殿地区"}` — os
+valores são as chaves de `data.js`: província e município em romaji, bairro em japonês).
+Ao abrir o app, ele carrega direto o calendário da região salva. Para trocar, use o
+botão ⚙️ no calendário — o modal de configurações tem "Alterar região" e "Limpar seleção".
+
+- A seleção só é gravada na confirmação final (clicar no bairro); telas intermediárias
+  não gravam nada.
+- Se a região salva não existir mais em `data.js`, a chave é limpa e a tela de seleção
+  mostra um aviso discreto.
+- localStorage indisponível (ex.: modo privado): o app funciona normalmente, só sem
+  persistência.
+- A chave antiga `gomibi-selecao` é migrada automaticamente uma vez na carga.
+
 ## Como publicar no GitHub Pages
 
 1. Crie um repositório no GitHub (ex.: `gomibi`) e faça o primeiro push:
